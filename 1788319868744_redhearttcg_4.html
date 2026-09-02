@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Red Heart TCG — South San Francisco</title>
+<meta name="description" content="Pokémon, Yu-Gi-Oh!, Magic: The Gathering, Riftbound and One Piece. Singles, sealed, graded slabs and supplies. 988 El Camino Real, South San Francisco. Open seven days.">
+<meta name="theme-color" content="#0B0B0D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   RED HEART TCG — single-file site
+   Palette sampled directly from the shop logo:
+     crimson #C4102A · ink #0B0B0D · bone #EFE7DA
+   Everything (CSS + JS) is inline so this file can be opened
+   straight from an email attachment.
+   ============================================================ */
+
+:root{
+  --ink:#0B0B0D;
+  --ink-2:#121216;
+  --ink-3:#17171C;
+  --ink-4:#1F1F26;
+  --bone:#EFE7DA;
+  --bone-2:rgba(239,231,218,.70);
+  --bone-3:rgba(239,231,218,.45);
+  --line:rgba(239,231,218,.13);
+  --line-2:rgba(239,231,218,.07);
+  --red:#C4102A;
+  --red-hot:#E62B44;
+  --red-deep:#7C0A1C;
+  --shadow:0 24px 60px -20px rgba(0,0,0,.85);
+  --r:14px;
+  --nav-h:70px;
+  --util-h:34px;
+  --pad:clamp(20px,5vw,68px);
+  --maxw:1320px;
+  --display:"Anton","Arial Narrow","Helvetica Neue",Impact,system-ui,sans-serif;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--ink);color:var(--bone);
+  font-family:var(--sans);font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3,h4{margin:0;font-weight:400;line-height:.94;letter-spacing:-.01em}
+p{margin:0}
+:focus-visible{outline:2px solid var(--red-hot);outline-offset:3px;border-radius:4px}
+::selection{background:var(--red);color:#fff}
+
+.wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:var(--pad)}
+.display{font-family:var(--display);text-transform:uppercase;letter-spacing:.005em;font-weight:400}
+
+/* ---------- shared bits ---------- */
+.eyebrow{
+  font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;
+  color:var(--bone-3);display:flex;align-items:center;gap:12px;
+}
+.eyebrow .num{color:var(--red-hot);font-variant-numeric:tabular-nums}
+.eyebrow::after{content:"";flex:1;height:1px;background:var(--line);min-width:24px}
+@media(max-width:640px){.eyebrow{flex-wrap:wrap;gap:8px}.eyebrow::after{display:none}}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:15px 26px;border-radius:100px;font-size:13.5px;font-weight:600;
+  letter-spacing:.08em;text-transform:uppercase;min-height:48px;
+  transition:transform .25s cubic-bezier(.2,.7,.3,1),background .25s,border-color .25s,color .25s;
+  white-space:nowrap;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn--red{background:var(--red);color:#fff}
+.btn--red:hover{background:var(--red-hot)}
+.btn--ghost{border:1px solid var(--line);color:var(--bone)}
+.btn--ghost:hover{border-color:var(--bone-3);background:rgba(239,231,218,.05)}
+.btn--bone{background:var(--bone);color:var(--ink)}
+.btn--bone:hover{background:#fff}
+.btn .arw{transition:transform .25s}
+.btn:hover .arw{transform:translateX(4px)}
+
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.3,1),transform .8s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- logo chip ---------- */
+.chip{
+  width:44px;height:44px;border-radius:50%;overflow:hidden;flex:none;
+  background:#E4DCCE;box-shadow:0 0 0 1px var(--red) inset,0 0 0 1px rgba(0,0,0,.4);
+}
+.chip img{width:100%;height:100%;object-fit:cover;transform:scale(1.04)}
+
+/* ============================================================
+   UTILITY BAR
+   ============================================================ */
+.utility{
+  background:var(--ink-2);border-bottom:1px solid var(--line-2);
+  font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--bone-3);position:relative;z-index:60;
+}
+.utility .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:var(--util-h)}
+.utility .u-list{display:flex;align-items:center;gap:22px;min-width:0;white-space:nowrap}
+.utility .u-list:first-child{flex:none}
+.utility a:hover{color:var(--bone)}
+.dot{width:5px;height:5px;border-radius:50%;background:#4ADE80;display:inline-block;flex:none;box-shadow:0 0 0 3px rgba(74,222,128,.18)}
+.dot.shut{background:#8A8A8A;box-shadow:0 0 0 3px rgba(138,138,138,.15)}
+#openState{display:inline-flex;align-items:center;gap:8px;color:var(--bone-2);font-weight:600}
+@media(max-width:900px){.utility .u-hide{display:none}}
+@media(max-width:560px){.utility .wrap{gap:12px}.utility .u-tel{display:none}}
+
+/* ============================================================
+   HEADER  (sits above the hero statement)
+   ============================================================ */
+.hdr{
+  position:sticky;top:0;z-index:70;
+  background:rgba(11,11,13,.72);backdrop-filter:blur(16px) saturate(1.3);
+  -webkit-backdrop-filter:blur(16px) saturate(1.3);
+  border-bottom:1px solid var(--line-2);
+  transition:background .3s,border-color .3s,box-shadow .3s;
+}
+.hdr.stuck{background:rgba(11,11,13,.95);border-bottom-color:var(--line);box-shadow:0 12px 40px -18px #000}
+.hdr .wrap{display:flex;align-items:center;gap:18px;height:var(--nav-h)}
+
+.brand{display:flex;align-items:center;gap:12px;flex:none}
+.brand .wm{display:flex;flex-direction:column;line-height:1}
+.brand .wm b{font-family:var(--display);font-size:19px;letter-spacing:.03em;text-transform:uppercase}
+.brand .wm span{font-size:8.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--bone-3);margin-top:4px}
+
+.nav{display:flex;align-items:center;gap:4px;margin-left:auto}
+.nav > a,.nav > .drop > button{
+  display:inline-flex;align-items:center;gap:7px;padding:10px 15px;border-radius:100px;
+  font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--bone-2);transition:color .2s,background .2s;
+}
+.nav > a:hover,.nav > .drop > button:hover,.nav > .drop.open > button{color:var(--bone);background:rgba(239,231,218,.06)}
+.nav .cta{margin-left:10px}
+
+/* selection mega dropdown */
+.drop{position:relative}
+.drop .caret{width:9px;height:9px;transition:transform .25s;opacity:.7}
+.drop.open .caret{transform:rotate(180deg)}
+.mega{
+  position:absolute;top:calc(100% + 14px);right:0;width:min(560px,86vw);
+  background:var(--ink-3);border:1px solid var(--line);border-radius:18px;
+  box-shadow:var(--shadow);padding:12px;
+  display:grid;grid-template-columns:1fr 1fr;gap:4px;
+  opacity:0;visibility:hidden;transform:translateY(-8px) scale(.985);
+  transition:opacity .22s,transform .22s,visibility .22s;
+}
+.drop.open .mega{opacity:1;visibility:visible;transform:none}
+.mega a{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;transition:background .2s}
+.mega a:hover{background:rgba(239,231,218,.06)}
+.mega .mi{width:34px;height:34px;border-radius:9px;flex:none;display:grid;place-items:center;font-family:var(--display);font-size:14px;color:#fff}
+.mega .mt{font-size:13.5px;font-weight:600;letter-spacing:.01em}
+.mega .ms{font-size:11px;color:var(--bone-3);letter-spacing:.04em}
+.mega .full{grid-column:1/-1;border-top:1px solid var(--line-2);margin-top:6px;padding-top:14px}
+
+/* burger */
+.burger{display:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);margin-left:auto;position:relative}
+.burger span{position:absolute;left:14px;width:18px;height:1.5px;background:var(--bone);transition:transform .3s,opacity .2s}
+.burger span:nth-child(1){top:19px}
+.burger span:nth-child(2){top:25px}
+body.menu-open .burger span:nth-child(1){transform:translateY(3px) rotate(45deg)}
+body.menu-open .burger span:nth-child(2){transform:translateY(-3px) rotate(-45deg)}
+
+@media(max-width:1080px){
+  .nav{display:none}
+  .burger{display:block}
+}
+
+/* mobile drawer */
+.drawer{
+  position:fixed;inset:0;z-index:65;background:var(--ink);
+  padding:calc(var(--nav-h) + var(--util-h) + 24px) var(--pad) 40px;
+  transform:translateY(-100%);transition:transform .45s cubic-bezier(.5,0,.2,1);
+  overflow-y:auto;overscroll-behavior:contain;
+}
+body.menu-open .drawer{transform:none}
+.drawer nav{display:flex;flex-direction:column;border-top:1px solid var(--line-2)}
+.drawer nav > a{
+  font-family:var(--display);font-size:clamp(30px,9vw,46px);text-transform:uppercase;
+  padding:20px 0;border-bottom:1px solid var(--line-2);display:flex;justify-content:space-between;align-items:center;
+}
+.drawer nav > a small{font-family:var(--sans);font-size:11px;letter-spacing:.2em;color:var(--red-hot);font-weight:700}
+.drawer .sub{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0 26px;border-bottom:1px solid var(--line-2)}
+.drawer .sub a{padding:9px 15px;border:1px solid var(--line);border-radius:100px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--bone-2)}
+.drawer .dinfo{padding-top:26px;font-size:13px;color:var(--bone-3);line-height:1.9}
+.drawer .dinfo a{color:var(--bone)}
+.drawer .btn{margin-top:20px;width:100%}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{position:relative;min-height:min(760px,100svh);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero-bg{position:absolute;inset:0;z-index:-2}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:52% 42%;filter:saturate(.85) contrast(1.05)}
+.hero-bg::after{
+  content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(180deg,rgba(11,11,13,.86) 0%,rgba(11,11,13,.35) 34%,rgba(11,11,13,.78) 72%,var(--ink) 100%),
+    radial-gradient(120% 90% at 78% 30%,rgba(196,16,42,.24),transparent 60%);
+}
+.hero .wrap{padding-block:clamp(48px,9vw,96px);position:relative;z-index:2;width:100%}
+.hero h1{
+  font-family:var(--display);text-transform:uppercase;
+  font-size:clamp(52px,11.5vw,152px);line-height:.86;letter-spacing:-.015em;
+  margin:22px 0 0;max-width:14ch;
+}
+.hero h1 em{font-style:normal;color:var(--red-hot);display:block}
+.hero .lede{margin-top:26px;max-width:60ch;font-size:clamp(15px,1.75vw,19px);color:var(--bone-2);line-height:1.65}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+
+.herostats{
+  margin-top:clamp(38px,6vw,60px);border-top:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line-2);
+}
+.herostats div{background:transparent;padding:20px 18px 4px}
+.herostats b{display:block;white-space:nowrap;font-family:var(--display);font-size:clamp(24px,3.4vw,38px);text-transform:uppercase;line-height:1}
+.herostats span{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--bone-3);margin-top:8px;display:block}
+@media(max-width:720px){
+  .herostats{grid-template-columns:1fr 1fr}
+  .herostats div{padding:16px 0 4px}
+  .herostats div:nth-child(-n+2){border-bottom:1px solid var(--line-2);padding-bottom:16px}
+}
+
+/* ============================================================
+   TICKER
+   ============================================================ */
+.ticker{background:var(--red);color:#fff;overflow:hidden;padding:13px 0;border-block:1px solid rgba(0,0,0,.25)}
+.ticker-track{display:flex;width:max-content;animation:slide 42s linear infinite}
+.ticker-track span{
+  font-family:var(--display);font-size:15px;text-transform:uppercase;letter-spacing:.12em;
+  padding:0 26px;display:inline-flex;align-items:center;gap:26px;white-space:nowrap;
+}
+.ticker-track span::after{content:"";width:6px;height:6px;background:currentColor;transform:rotate(45deg);opacity:.75}
+@keyframes slide{to{transform:translateX(-50%)}}
+.ticker:hover .ticker-track{animation-play-state:paused}
+
+/* ============================================================
+   SECTION SHELL
+   ============================================================ */
+section{position:relative}
+.sec{padding-block:clamp(72px,10vw,140px)}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:clamp(34px,5vw,56px)}
+.sec-head .t{max-width:min(720px,100%)}
+.sec-head h2{
+  font-family:var(--display);text-transform:uppercase;
+  font-size:clamp(38px,6.6vw,84px);line-height:.9;margin-top:20px;
+}
+.sec-head p{margin-top:18px;color:var(--bone-2);max-width:56ch;font-size:clamp(14.5px,1.5vw,17px)}
+.note{
+  display:inline-flex;align-items:center;gap:8px;margin-top:16px;
+  font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--red-hot);
+  border:1px dashed rgba(230,43,68,.45);border-radius:100px;padding:7px 14px;font-weight:600;
+}
+
+/* ============================================================
+   SELECTION
+   ============================================================ */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filters button{
+  padding:10px 18px;border:1px solid var(--line);border-radius:100px;
+  font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;font-weight:600;color:var(--bone-3);
+  transition:all .25s;min-height:42px;
+}
+.filters button:hover{color:var(--bone);border-color:var(--bone-3)}
+.filters button[aria-pressed="true"]{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.card{
+  position:relative;grid-column:span 2;border-radius:var(--r);overflow:hidden;
+  background:var(--ink-3);border:1px solid var(--line-2);isolation:isolate;
+  min-height:300px;display:flex;flex-direction:column;justify-content:flex-end;
+  transition:opacity .4s,transform .4s,border-color .3s;
+}
+.card.wide{grid-column:span 3}
+.card.tall{grid-column:span 3;min-height:400px}
+.card:hover{border-color:var(--line)}
+.card .ph{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.3,1);filter:saturate(.95)}
+.card:hover .ph img{transform:scale(1.06)}
+.card .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,13,.15) 0%,rgba(11,11,13,.55) 46%,rgba(11,11,13,.94) 100%)}
+.card .body{padding:24px;position:relative;z-index:2}
+.card .tag{
+  position:absolute;top:16px;left:16px;z-index:3;
+  font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;
+  background:rgba(11,11,13,.6);backdrop-filter:blur(8px);border:1px solid var(--line);
+  padding:6px 11px;border-radius:100px;color:var(--bone-2);
+}
+.card h3{font-family:var(--display);text-transform:uppercase;font-size:clamp(24px,3.2vw,38px);line-height:.95}
+.card p{margin-top:10px;font-size:13.5px;color:var(--bone-2);max-width:38ch;line-height:1.55}
+.card .go{
+  margin-top:18px;display:inline-flex;align-items:center;gap:9px;
+  font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--bone);
+}
+.card .go i{
+  width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;
+  font-style:normal;font-size:12px;transition:background .25s,color .25s,border-color .25s,transform .25s;
+}
+.card:hover .go i{background:var(--red);border-color:var(--red);color:#fff;transform:translateX(3px)}
+.card.hide{display:none}
+
+/* art-directed cards for games we don't have a photo of yet */
+.card--art .ph{background:var(--art,#1a1a22)}
+.card--art .ph::after{background:linear-gradient(180deg,rgba(11,11,13,.1),rgba(11,11,13,.9))}
+.card--art .glyph{position:absolute;inset:0;display:grid;place-items:center;z-index:-1;opacity:.5}
+.card--art .glyph svg{width:min(62%,240px);height:auto}
+
+@media(max-width:980px){
+  .grid{grid-template-columns:repeat(4,1fr)}
+  .card,.card.wide,.card.tall{grid-column:span 2;min-height:280px}
+}
+@media(max-width:620px){
+  .grid{grid-template-columns:1fr;gap:12px}
+  .card,.card.wide,.card.tall{grid-column:span 1;min-height:260px}
+  .card .body{padding:20px}
+}
+
+/* ============================================================
+   THE WALL (graded)
+   ============================================================ */
+.wall{background:var(--ink-2);border-block:1px solid var(--line-2)}
+.wall .split{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,72px);align-items:center}
+.wall .pic{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3.4;border:1px solid var(--line-2)}
+.wall .pic img{width:100%;height:100%;object-fit:cover}
+.wall .pic .badge{
+  position:absolute;bottom:16px;left:16px;background:rgba(11,11,13,.78);backdrop-filter:blur(10px);
+  border:1px solid var(--line);border-radius:12px;padding:12px 16px;
+}
+.wall .pic .badge b{font-family:var(--display);font-size:22px;display:block;line-height:1}
+.wall .pic .badge span{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--bone-3)}
+.wall .pts{margin:32px 0 0;padding:0;display:grid;gap:1px;background:var(--line-2);border-block:1px solid var(--line-2)}
+.wall .pts li{list-style:none;background:var(--ink-2);padding:20px 0;display:flex;gap:18px;align-items:flex-start}
+.wall .pts .n{font-family:var(--display);font-size:13px;color:var(--red-hot);padding-top:3px;flex:none}
+.wall .pts b{display:block;font-size:15px;font-weight:600;letter-spacing:.01em}
+.wall .pts p{font-size:13.5px;color:var(--bone-2);margin-top:5px}
+@media(max-width:900px){.wall .split{grid-template-columns:1fr}}
+
+/* ============================================================
+   CALENDAR
+   ============================================================ */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--line-2);border:1px solid var(--line-2);border-radius:var(--r);overflow:hidden}
+.day{background:var(--ink-2);padding:20px 16px;min-height:210px;display:flex;flex-direction:column;transition:background .3s}
+.day:hover{background:var(--ink-3)}
+.day.today{background:var(--ink-3);box-shadow:inset 0 3px 0 var(--red)}
+.day .dh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding-bottom:14px;border-bottom:1px solid var(--line-2);margin-bottom:14px}
+.day .dh b{font-family:var(--display);font-size:16px;text-transform:uppercase;letter-spacing:.06em}
+.day .dh span{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--bone-3)}
+.day.today .dh span{color:var(--red-hot);font-weight:700}
+.ev{border-radius:10px;background:rgba(239,231,218,.045);border:1px solid var(--line-2);padding:13px;margin-bottom:8px}
+.ev b{display:block;font-size:13.5px;font-weight:600;line-height:1.3}
+.ev .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.ev .meta i{font-style:normal;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;padding:4px 8px;border-radius:5px;background:rgba(239,231,218,.08);color:var(--bone-2)}
+.ev .meta i.hot{background:var(--red);color:#fff}
+.ev.soon{border-style:dashed;background:transparent}
+.ev.soon b{color:var(--bone-3);font-weight:500;font-size:12.5px}
+.calfoot{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-top:22px;font-size:12.5px;color:var(--bone-3)}
+
+@media(max-width:1000px){
+  .cal{grid-template-columns:1fr;border-radius:var(--r)}
+  .day{min-height:0;padding:16px}
+  .day .dh{margin-bottom:0;border-bottom:0;padding-bottom:0}
+  .day .evs{padding-top:14px}
+  .day .evs:empty{display:none}
+  .day.today{box-shadow:inset 3px 0 0 var(--red)}
+}
+
+/* ============================================================
+   MEMBERSHIP
+   ============================================================ */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tier{
+  background:var(--ink-2);border:1px solid var(--line-2);border-radius:var(--r);
+  padding:clamp(24px,3vw,34px);display:flex;flex-direction:column;position:relative;
+  transition:border-color .3s,transform .3s,background .3s;
+}
+.tier:hover{border-color:var(--line);transform:translateY(-4px)}
+.tier.feat{background:linear-gradient(170deg,rgba(196,16,42,.16),var(--ink-2) 58%);border-color:rgba(196,16,42,.4)}
+.tier .flag{
+  position:absolute;top:-1px;right:20px;background:var(--red);color:#fff;
+  font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;
+  padding:6px 12px;border-radius:0 0 8px 8px;
+}
+.tier h3{font-family:var(--display);text-transform:uppercase;font-size:clamp(28px,3.4vw,40px)}
+.tier .price{display:flex;align-items:baseline;gap:7px;margin-top:16px;padding-bottom:22px;border-bottom:1px solid var(--line-2)}
+.tier .price b{font-family:var(--display);font-size:clamp(34px,4.4vw,52px);line-height:1}
+.tier .price span{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--bone-3)}
+.tier ul{list-style:none;margin:22px 0 28px;padding:0;display:grid;gap:13px;flex:1}
+.tier li{display:flex;gap:11px;font-size:14px;color:var(--bone-2);line-height:1.45}
+.tier li svg{width:15px;height:15px;flex:none;margin-top:4px;color:var(--red-hot)}
+.tier .btn{width:100%}
+@media(max-width:900px){.tiers{grid-template-columns:1fr}}
+
+/* ============================================================
+   INSTAGRAM
+   ============================================================ */
+.gram{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.gram a{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--ink-3);border:1px solid var(--line-2)}
+.gram img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.3,1),filter .4s;filter:saturate(.9)}
+.gram a:hover img{transform:scale(1.09);filter:saturate(1.05)}
+.gram a::after{
+  content:"";position:absolute;inset:0;background:rgba(196,16,42,0);transition:background .35s;
+}
+.gram a:hover::after{background:rgba(196,16,42,.22)}
+.gram .ig{position:absolute;top:50%;left:50%;translate:-50% -50%;z-index:2;opacity:0;transition:opacity .3s,translate .3s;color:#fff}
+.gram a:hover .ig{opacity:1;translate:-50% -58%}
+@media(max-width:900px){.gram{grid-template-columns:repeat(3,1fr)}}
+
+/* ============================================================
+   VISIT
+   ============================================================ */
+.visit{background:var(--ink-2);border-top:1px solid var(--line-2)}
+.visit .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px)}
+.hours{width:100%;border-collapse:collapse;margin-top:26px}
+.hours th,.hours td{text-align:left;padding:14px 0;border-bottom:1px solid var(--line-2);font-size:14.5px;font-weight:400}
+.hours th{color:var(--bone-3);font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;width:52%}
+.hours tr.now th{color:var(--bone)}
+.hours tr.now td{color:var(--bone);font-weight:600}
+.hours tr.now th::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--red-hot);margin-right:9px;vertical-align:middle}
+.infolist{display:grid;gap:1px;background:var(--line-2);border-block:1px solid var(--line-2);margin-top:26px}
+.infolist a,.infolist div{background:var(--ink-2);padding:18px 0;display:flex;align-items:center;gap:16px;transition:padding-left .25s}
+.infolist a:hover{padding-left:8px}
+.infolist .k{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--bone-3);width:88px;flex:none}
+.infolist .v{font-size:15px}
+.mapcard{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line-2);min-height:340px;display:flex;align-items:flex-end}
+.mapcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.mapcard::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,11,13,.35),rgba(11,11,13,.92))}
+.mapcard .mc{padding:26px;width:100%}
+.mapcard .mc b{font-family:var(--display);font-size:26px;text-transform:uppercase;display:block}
+.mapcard .mc p{font-size:14px;color:var(--bone-2);margin-top:6px}
+@media(max-width:900px){.visit .split{grid-template-columns:1fr}}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.ftr{border-top:1px solid var(--line-2);padding-block:clamp(48px,6vw,72px) 30px}
+.ftr .top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px}
+.ftr h4{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--bone-3);margin-bottom:18px;font-weight:600}
+.ftr ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.ftr li a{font-size:14px;color:var(--bone-2);transition:color .2s}
+.ftr li a:hover{color:var(--bone)}
+.ftr .blurb{font-size:14px;color:var(--bone-2);margin-top:18px;max-width:34ch;line-height:1.65}
+.ftr .bot{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;margin-top:clamp(40px,5vw,64px);padding-top:24px;border-top:1px solid var(--line-2);font-size:12px;color:var(--bone-3)}
+.ftr .bigmark{
+  font-family:var(--display);text-transform:uppercase;font-size:clamp(48px,13vw,180px);
+  line-height:.8;letter-spacing:-.02em;color:transparent;
+  -webkit-text-stroke:1px rgba(239,231,218,.11);margin-top:clamp(40px,6vw,70px);text-align:center;
+  user-select:none;
+}
+@media(max-width:900px){.ftr .top{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.ftr .top{grid-template-columns:1fr}}
+
+/* back to top */
+.totop{
+  position:fixed;right:20px;bottom:20px;z-index:55;width:48px;height:48px;border-radius:50%;
+  background:var(--red);color:#fff;display:grid;place-items:center;box-shadow:var(--shadow);
+  opacity:0;visibility:hidden;transform:translateY(12px);transition:all .3s;
+}
+.totop.on{opacity:1;visibility:visible;transform:none}
+.totop:hover{background:var(--red-hot)}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ UTILITY BAR ============ -->
+<div class="utility">
+  <div class="wrap">
+    <div class="u-list">
+      <span id="openState"><span class="dot" id="openDot"></span><span id="openText">Open now</span></span>
+      <span class="u-hide">M–Th 12pm–10pm &nbsp;·&nbsp; Fri–Sun 10am–10pm</span>
+    </div>
+    <div class="u-list">
+      <a class="u-hide" href="https://maps.google.com/?q=988+El+Camino+Real+Suite+1+South+San+Francisco+CA+94080" target="_blank" rel="noopener">988 El Camino Real, Ste 1 · South SF</a>
+      <a class="u-tel" href="tel:+15107478696">510‑747‑8696</a>
+      <a href="https://instagram.com/redhearttcg" target="_blank" rel="noopener">Instagram ↗</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ HEADER (above the hero statement) ============ -->
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Red Heart TCG home">
+      <span class="chip"><img src="https://images.squarespace-cdn.com/content/v1/69ea5bfbf5d5007088dd5649/8b5fad83-2080-4afc-98d6-8ed4d4a464b7/Logo+with+text.jpeg?format=300w" alt="Red Heart TCG logo"></span>
+      <span class="wm"><b>Red Heart</b><span>Trading Cards</span></span>
+    </a>
+
+    <nav class="nav" aria-label="Primary">
+      <a href="#membership">Membership</a>
+      <a href="#calendar">Calendar</a>
+      <div class="drop" id="drop">
+        <button type="button" aria-expanded="false" aria-controls="mega" id="dropBtn">
+          Selection
+          <svg class="caret" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.5 6 8.5 10 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="mega" id="mega">
+          <a href="#selection"><span class="mi" style="background:#C4102A">P</span><span><span class="mt">Pokémon</span><span class="ms">EN &amp; JP · singles, sealed, slabs</span></span></a>
+          <a href="#selection"><span class="mi" style="background:#5B2E86">Y</span><span><span class="mt">Yu‑Gi‑Oh!</span><span class="ms">Singles wall · sealed · OCG</span></span></a>
+          <a href="#selection"><span class="mi" style="background:#8A5A2B">M</span><span><span class="mt">Magic: The Gathering</span><span class="ms">Singles · sealed · commander</span></span></a>
+          <a href="#selection"><span class="mi" style="background:#0F6E72">R</span><span><span class="mt">Riftbound</span><span class="ms">League of Legends TCG</span></span></a>
+          <a href="#selection"><span class="mi" style="background:#B5342A">O</span><span><span class="mt">One Piece</span><span class="ms">Singles · sealed · JP imports</span></span></a>
+          <a href="#selection"><span class="mi" style="background:#3A3A44">A</span><span><span class="mt">Accessories</span><span class="ms">Sleeves, decks, binders, cases</span></span></a>
+          <a class="full" href="#wall"><span class="mi" style="background:#EFE7DA;color:#0B0B0D">★</span><span><span class="mt">Graded slabs &amp; premium singles</span><span class="ms">See the wall →</span></span></a>
+        </div>
+      </div>
+      <a href="#visit">Visit</a>
+      <a class="btn btn--red cta" href="https://www.redhearttcg.com/" target="_blank" rel="noopener">Shop online <span class="arw">→</span></a>
+    </nav>
+
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ MOBILE DRAWER ============ -->
+<div class="drawer" id="drawer" aria-hidden="true">
+  <nav aria-label="Mobile">
+    <a href="#membership" data-close>Membership <small>01</small></a>
+    <a href="#calendar" data-close>Calendar <small>02</small></a>
+    <a href="#selection" data-close>Selection <small>03</small></a>
+    <a href="#wall" data-close>The Wall <small>04</small></a>
+    <a href="#visit" data-close>Visit <small>05</small></a>
+  </nav>
+  <div class="sub">
+    <a href="#selection" data-close>Pokémon</a>
+    <a href="#selection" data-close>Yu‑Gi‑Oh!</a>
+    <a href="#selection" data-close>Magic</a>
+    <a href="#selection" data-close>Riftbound</a>
+    <a href="#selection" data-close>One Piece</a>
+    <a href="#selection" data-close>Accessories</a>
+  </div>
+  <div class="dinfo">
+    988 El Camino Real, Suite 1<br>South San Francisco, CA 94080<br>
+    M–Th 12pm–10pm · Fri–Sun 10am–10pm<br>
+    <a href="tel:+15107478696">510‑747‑8696</a> · <a href="mailto:redhearttcg@outlook.com">redhearttcg@outlook.com</a>
+  </div>
+  <a class="btn btn--red" href="https://www.redhearttcg.com/" target="_blank" rel="noopener">Shop online <span class="arw">→</span></a>
+</div>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-bg">
+    <img src="https://images.squarespace-cdn.com/content/v1/69ea5bfbf5d5007088dd5649/d1238e28-a516-4eb6-9f4e-534b64b6e7a5/Display+picture.jpg?format=2500w" alt="Inside Red Heart TCG: a long row of lit display cases packed with graded and raw singles">
+  </div>
+  <div class="wrap">
+    <p class="eyebrow"><span class="num">988</span> El Camino Real · South San Francisco</p>
+    <h1>Where the Bay<em>comes to play.</em></h1>
+    <p class="lede">Pokémon, Yu‑Gi‑Oh!, Magic, Riftbound and One Piece — singles priced daily, sealed product, graded slabs and every sleeve, binder and deck box worth carrying. Seven days a week, open till 10.</p>
+    <div class="acts">
+      <a class="btn btn--red" href="#selection">See the selection <span class="arw">→</span></a>
+      <a class="btn btn--ghost" href="#calendar">This week at the shop</a>
+    </div>
+    <div class="herostats">
+      <div><b>5 Games</b><span>Under one roof</span></div>
+      <div><b>7 Days</b><span>Open every week</span></div>
+      <div><b>10<span style="font-size:.52em;letter-spacing:.04em">pm</span></b><span>Latest close</span></div>
+      <div><b>EN + JP</b><span>Domestic &amp; imports</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TICKER ============ -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="ticker">
+    <span>Pokémon</span><span>Yu‑Gi‑Oh!</span><span>Magic: The Gathering</span><span>Riftbound</span><span>One Piece</span><span>Graded Slabs</span><span>Sleeves &amp; Supplies</span>
+    <span>Pokémon</span><span>Yu‑Gi‑Oh!</span><span>Magic: The Gathering</span><span>Riftbound</span><span>One Piece</span><span>Graded Slabs</span><span>Sleeves &amp; Supplies</span>
+  </div>
+</div>
+
+<!-- ============ SELECTION ============ -->
+<section class="sec" id="selection">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="t">
+        <p class="eyebrow"><span class="num">01</span> Selection</p>
+        <h2>Five games.<br>One counter.</h2>
+        <p>Everything we carry is in the case or on the shelf — no ordering it in and hoping. Come see it, sleeve it, and play with it the same afternoon.</p>
+      </div>
+      <a class="btn btn--ghost" href="https://www.redhearttcg.com/" target="_blank" rel="noopener">Shop online <span class="arw">↗</span></a>
+    </div>
+
+    <div class="filters reveal" role="group" aria-label="Filter selection">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="singles" aria-pressed="false">Singles</button>
+      <button type="button" data-f="sealed" aria-pressed="false">Sealed</button>
+      <button type="button" data-f="graded" aria-pressed="false">Graded</button>
+      <button type="button" data-f="acc" aria-pressed="false">Accessories</button>
+    </div>
+
+    <div class="grid" id="grid">
+
+      <article class="card tall reveal" data-cat="singles sealed graded">
+        <div class="ph"><img loading="lazy" src="https://images.squarespace-cdn.com/content/v1/69ea5bfbf5d5007088dd5649/5656c464-4a1e-468b-b700-b6a4f0814371/Pokemon+Display+Pic.jpeg?format=1500w" alt="Pokémon singles case at Red Heart TCG"></div>
+        <span class="tag">EN &amp; JP</span>
+        <div class="body">
+          <h3>Pokémon</h3>
+          <p>Full singles case front to back, sealed from current sets through First Partner collections, and a slab wall that goes deeper than the photos suggest.</p>
+          <span class="go">Browse <i>→</i></span>
+        </div>
+      </article>
+
+      <article class="card tall reveal" data-cat="singles sealed">
+        <div class="ph"><img loading="lazy" src="https://images.squarespace-cdn.com/content/v1/69ea5bfbf5d5007088dd5649/12a5fa7e-023b-428a-b7d7-d841c25648b8/Yugioh+Display+Pic.jpeg?format=1500w" alt="Yu-Gi-Oh! singles display case"></div>
+        <span class="tag">TCG &amp; OCG</span>
+        <div class="body">
+          <h3>Yu‑Gi‑Oh!</h3>
+          <p>Staples, meta pieces and collector rarities priced and tagged in the case — plus Japanese OCG print runs you won't find at a big‑box store.</p>
+          <span class="go">Browse <i>→</i></span>
+        </div>
+      </article>
+
+      <!-- No shop photo for Magic yet — art-directed card. Swap the .ph block for an <img> when you have one. -->
+      <article class="card wide reveal card--art" data-cat="singles sealed" style="--art:radial-gradient(120% 100% at 30% 15%,#4A2E6B 0%,#241A38 45%,#141018 100%)">
+        <div class="ph"></div>
+        <div class="glyph" aria-hidden="true">
+          <svg viewBox="0 0 200 200" fill="none">
+            <circle cx="100" cy="100" r="72" stroke="rgba(239,231,218,.30)" stroke-width="1.5"/>
+            <path d="M100 28 L162 136 H38 Z" stroke="rgba(239,231,218,.22)" stroke-width="1.5"/>
+            <path d="M100 172 L38 64 H162 Z" stroke="rgba(239,231,218,.14)" stroke-width="1.5"/>
+            <circle cx="100" cy="100" r="18" fill="rgba(239,231,218,.10)"/>
+          </svg>
+        </div>
+        <span class="tag">Singles · Sealed</span>
+        <div class="body">
+          <h3>Magic:<br>The Gathering</h3>
+          <p>Standard through Commander — singles, boosters and precons on the shelf.</p>
+          <span class="go">Browse <i>→</i></span>
+        </div>
+      </article>
+
+      <!-- No shop photo for Riftbound yet — art-directed card. -->
+      <article class="card wide reveal card--art" data-cat="singles sealed" style="--art:radial-gradient(120% 100% at 70% 20%,#0F6E72 0%,#0A3A44 48%,#0C1418 100%)">
+        <div class="ph"></div>
+        <div class="glyph" aria-hidden="true">
+          <svg viewBox="0 0 200 200" fill="none">
+            <path d="M100 20 L165 58 V142 L100 180 L35 142 V58 Z" stroke="rgba(239,231,218,.28)" stroke-width="1.5"/>
+            <path d="M100 56 L134 76 V124 L100 144 L66 124 V76 Z" stroke="rgba(239,231,218,.18)" stroke-width="1.5"/>
+            <path d="M100 20 V180 M35 58 L165 142 M165 58 L35 142" stroke="rgba(239,231,218,.10)" stroke-width="1"/>
+          </svg>
+        </div>
+        <span class="tag">New</span>
+        <div class="body">
+          <h3>Riftbound</h3>
+          <p>The League of Legends TCG — stocked and ready to sleeve up.</p>
+          <span class="go">Browse <i>→</i></span>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="singles sealed">
+        <div class="ph"><img loading="lazy" src="https://images.squarespace-cdn.com/content/v1/69ea5bfbf5d5007088dd5649/38734e6b-893f-4e58-aedf-1ea13e5e88f9/One+Piece+Pic.jpeg?format=1500w" alt="One Piece card game singles priced in the display case"></div>
+        <span class="tag">JP Imports</span>
+        <div class="body">
+          <h3>One Piece</h3>
+          <p>Leaders, alt‑arts and staples — priced and tagged.</p>
+          <span class="go">Browse <i>→</i></span>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="sealed acc">
+        <div class="ph"><img loading="lazy" src="https://images.squarespace-cdn.com/content/v1/69ea5bfbf5d5007088dd5649/a2f43458-ad94-491c-b2ad-b2df4a68864e/Charizard+pic+.jpg?format=1500w" alt="Premium sealed Charizard collection box on the shelf"></div>
+        <span class="tag">Sealed</span>
+        <div class="body">
+          <h3>Sealed &amp;<br>Premium</h3>
+          <p>Boxes, ETBs and premium collections — including the JP‑exclusive sets.</p>
+          <span class="go">Browse <i>→</i></span>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="acc">
+        <div class="ph"><img loading="lazy" src="https://images.squarespace-cdn.com/content/v1/69ea5bfbf5d5007088dd5649/d1238e28-a516-4eb6-9f4e-534b64b6e7a5/Display+picture.jpg?format=1500w" alt="Accessories and supplies along the shop wall"></div>
+        <span class="tag">Supplies</span>
+        <div class="body">
+          <h3>Accessories</h3>
+          <p>Sleeves, deck boxes, binders, playmats, toploaders and cases for every game we carry.</p>
+          <span class="go">Browse <i>→</i></span>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE WALL ============ -->
+<section class="sec wall" id="wall">
+  <div class="wrap">
+    <div class="split">
+      <div class="pic reveal">
+        <img loading="lazy" src="https://images.squarespace-cdn.com/content/v1/69ea5bfbf5d5007088dd5649/ef510756-cae4-4473-8a4c-4f4c54cf45e0/PSA+pic.jpg?format=2000w" alt="Wall of PSA-graded Pokémon cards on display at Red Heart TCG">
+        <div class="badge"><b>PSA Graded</b><span>On display, in store</span></div>
+      </div>
+      <div class="reveal">
+        <p class="eyebrow"><span class="num">02</span> The Wall</p>
+        <h2 class="display" style="font-size:clamp(38px,6.2vw,76px);line-height:.9;margin-top:20px">Slabs you<br>can stand<br>in front of.</h2>
+        <p style="margin-top:20px;color:var(--bone-2);max-width:48ch">Scans never do a graded card justice. Ours are up on the wall under proper light, priced and ready to hand over the counter — no bidding, no shipping risk, no waiting a week to find out what you actually bought.</p>
+        <ul class="pts">
+          <li><span class="n">01</span><span><b>Graded and raw, side by side</b><p>Compare the slab against the raw copy before you commit.</p></span></li>
+          <li><span class="n">02</span><span><b>Priced daily</b><p>Tags come off the case and get re‑checked, not set once and forgotten.</p></span></li>
+          <li><span class="n">03</span><span><b>English and Japanese</b><p>Domestic print runs alongside JP‑exclusive cards and sets.</p></span></li>
+        </ul>
+        <a class="btn btn--bone" href="#visit" style="margin-top:28px">Come see the wall <span class="arw">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CALENDAR ============ -->
+<section class="sec" id="calendar">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="t">
+        <p class="eyebrow"><span class="num">03</span> Calendar</p>
+        <h2>This week<br>at the shop.</h2>
+        <p>Organized play is spinning up now. Play! Pokémon runs Wednesday evenings — the rest of the week is being built out, so tell us what you want to see run.</p>
+        <span class="note" id="calNote">Placeholder week — send the real schedule and it drops straight in</span>
+      </div>
+      <a class="btn btn--ghost" href="https://instagram.com/redhearttcg" target="_blank" rel="noopener">Event drops on Instagram <span class="arw">↗</span></a>
+    </div>
+
+    <div class="cal" id="cal"></div>
+
+    <div class="calfoot reveal">
+      <span>Schedule subject to change — confirm on <a href="https://instagram.com/redhearttcg" target="_blank" rel="noopener" style="color:var(--bone);text-decoration:underline;text-underline-offset:3px">@redhearttcg</a> before you drive out.</span>
+      <a class="btn btn--red" href="tel:+15107478696">Call the shop <span class="arw">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MEMBERSHIP ============ -->
+<section class="sec wall" id="membership">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="t">
+        <p class="eyebrow"><span class="num">04</span> Membership</p>
+        <h2>Regulars get<br>looked after.</h2>
+        <p>If Red Heart is your shop, membership pays for itself in singles discounts and event entries before the month is out.</p>
+        <span class="note" id="memNote">Draft tiers — pricing and perks to be confirmed</span>
+      </div>
+    </div>
+
+    <div class="tiers">
+      <div class="tier reveal">
+        <h3>Locals</h3>
+        <div class="price"><b>$10</b><span>/ month</span></div>
+        <ul>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>5% off singles and supplies</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Free open play, any day we're open</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Member Discord for restocks and drops</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Early signup on weekly events</li>
+        </ul>
+        <a class="btn btn--ghost" href="#visit">Sign up in store</a>
+      </div>
+
+      <div class="tier feat reveal">
+        <span class="flag">Most popular</span>
+        <h3>Contender</h3>
+        <div class="price"><b>$25</b><span>/ month</span></div>
+        <ul>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>10% off singles and supplies</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>One free weekly event entry</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Priority allocation on preorders</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Everything in Locals</li>
+        </ul>
+        <a class="btn btn--red" href="#visit">Sign up in store <span class="arw">→</span></a>
+      </div>
+
+      <div class="tier reveal">
+        <h3>Champion</h3>
+        <div class="price"><b>$60</b><span>/ month</span></div>
+        <ul>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>15% off singles and supplies</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Free entry to every weekly event</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>First look at new slabs before they hit the wall</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Everything in Contender</li>
+        </ul>
+        <a class="btn btn--ghost" href="#visit">Sign up in store</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INSTAGRAM ============ -->
+<section class="sec" id="gram">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="t">
+        <p class="eyebrow"><span class="num">05</span> @redhearttcg</p>
+        <h2>New stock<br>lands here first.</h2>
+        <p>Restocks, fresh slabs, event announcements and JP imports go up on Instagram the day they hit the case.</p>
+      </div>
+      <a class="btn btn--red" href="https://instagram.com/redhearttcg" target="_blank" rel="noopener">Follow <span class="arw">↗</span></a>
+    </div>
+
+    <!-- Shop photos standing in for the IG grid. Swap these <img src> values for exported IG photos any time. -->
+    <div class="gram reveal">
+      <a href="https://instagram.com/redhearttcg" target="_blank" rel="noopener" aria-label="Red Heart TCG on Instagram">
+        <img loading="lazy" src="https://images.squarespace-cdn.com/content/v1/69ea5bfbf5d5007088dd5649/ef510756-cae4-4473-8a4c-4f4c54cf45e0/PSA+pic.jpg?format=800w" alt="">
+        <span class="ig"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg></span>
+      </a>
+      <a href="https://instagram.com/redhearttcg" target="_blank" rel="noopener" aria-label="Red Heart TCG on Instagram">
+        <img loading="lazy" src="https://images.squarespace-cdn.com/content/v1/69ea5bfbf5d5007088dd5649/a2f43458-ad94-491c-b2ad-b2df4a68864e/Charizard+pic+.jpg?format=800w" alt="">
+        <span class="ig"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg></span>
+      </a>
+      <a href="https://instagram.com/redhearttcg" target="_blank" rel="noopener" aria-label="Red Heart TCG on Instagram">
+        <img loading="lazy" src="https://images.squarespace-cdn.com/content/v1/69ea5bfbf5d5007088dd5649/12a5fa7e-023b-428a-b7d7-d841c25648b8/Yugioh+Display+Pic.jpeg?format=800w" alt="">
+        <span class="ig"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg></span>
+      </a>
+      <a href="https://instagram.com/redhearttcg" target="_blank" rel="noopener" aria-label="Red Heart TCG on Instagram">
+        <img loading="lazy" src="https://images.squarespace-cdn.com/content/v1/69ea5bfbf5d5007088dd5649/38734e6b-893f-4e58-aedf-1ea13e5e88f9/One+Piece+Pic.jpeg?format=800w" alt="">
+        <span class="ig"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg></span>
+      </a>
+      <a href="https://instagram.com/redhearttcg" target="_blank" rel="noopener" aria-label="Red Heart TCG on Instagram">
+        <img loading="lazy" src="https://images.squarespace-cdn.com/content/v1/69ea5bfbf5d5007088dd5649/5656c464-4a1e-468b-b700-b6a4f0814371/Pokemon+Display+Pic.jpeg?format=800w" alt="">
+        <span class="ig"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg></span>
+      </a>
+      <a href="https://instagram.com/redhearttcg" target="_blank" rel="noopener" aria-label="Red Heart TCG on Instagram">
+        <img loading="lazy" src="https://images.squarespace-cdn.com/content/v1/69ea5bfbf5d5007088dd5649/d1238e28-a516-4eb6-9f4e-534b64b6e7a5/Display+picture.jpg?format=800w" alt="">
+        <span class="ig"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VISIT ============ -->
+<section class="sec visit" id="visit">
+  <div class="wrap">
+    <div class="split">
+      <div class="reveal">
+        <p class="eyebrow"><span class="num">06</span> Visit</p>
+        <h2 class="display" style="font-size:clamp(38px,6.2vw,76px);line-height:.9;margin-top:20px">988 El Camino<br>Real, Suite 1.</h2>
+        <p style="margin-top:18px;color:var(--bone-2);max-width:46ch">South San Francisco, CA 94080. Free parking out front, five minutes off the 101.</p>
+
+        <table class="hours">
+          <caption class="eyebrow" style="text-align:left;margin-bottom:6px">Hours</caption>
+          <tbody id="hoursBody">
+            <tr data-d="1"><th scope="row">Monday</th><td>12:00pm – 10:00pm</td></tr>
+            <tr data-d="2"><th scope="row">Tuesday</th><td>12:00pm – 10:00pm</td></tr>
+            <tr data-d="3"><th scope="row">Wednesday</th><td>12:00pm – 10:00pm</td></tr>
+            <tr data-d="4"><th scope="row">Thursday</th><td>12:00pm – 10:00pm</td></tr>
+            <tr data-d="5"><th scope="row">Friday</th><td>10:00am – 10:00pm</td></tr>
+            <tr data-d="6"><th scope="row">Saturday</th><td>10:00am – 10:00pm</td></tr>
+            <tr data-d="0"><th scope="row">Sunday</th><td>10:00am – 10:00pm</td></tr>
+          </tbody>
+        </table>
+
+        <div class="infolist">
+          <a href="tel:+15107478696"><span class="k">Phone</span><span class="v">510‑747‑8696</span></a>
+          <a href="mailto:redhearttcg@outlook.com"><span class="k">Email</span><span class="v">redhearttcg@outlook.com</span></a>
+          <a href="https://instagram.com/redhearttcg" target="_blank" rel="noopener"><span class="k">Instagram</span><span class="v">@redhearttcg ↗</span></a>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="mapcard">
+          <img loading="lazy" src="https://images.squarespace-cdn.com/content/v1/69ea5bfbf5d5007088dd5649/d1238e28-a516-4eb6-9f4e-534b64b6e7a5/Display+picture.jpg?format=1500w" alt="Inside Red Heart TCG">
+          <div class="mc">
+            <b>Find us</b>
+            <p>988 El Camino Real, Suite 1<br>South San Francisco, CA 94080</p>
+            <a class="btn btn--bone" style="margin-top:18px" href="https://maps.google.com/?q=988+El+Camino+Real+Suite+1+South+San+Francisco+CA+94080" target="_blank" rel="noopener">Get directions <span class="arw">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="ftr">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <a class="brand" href="#top">
+          <span class="chip"><img src="https://images.squarespace-cdn.com/content/v1/69ea5bfbf5d5007088dd5649/8b5fad83-2080-4afc-98d6-8ed4d4a464b7/Logo+with+text.jpeg?format=300w" alt=""></span>
+          <span class="wm"><b>Red Heart</b><span>Trading Cards</span></span>
+        </a>
+        <p class="blurb">A card shop in South San Francisco carrying Pokémon, Yu‑Gi‑Oh!, Magic, Riftbound and One Piece — plus everything you need to sleeve up and play.</p>
+      </div>
+      <div>
+        <h4>Selection</h4>
+        <ul>
+          <li><a href="#selection">Pokémon</a></li>
+          <li><a href="#selection">Yu‑Gi‑Oh!</a></li>
+          <li><a href="#selection">Magic: The Gathering</a></li>
+          <li><a href="#selection">Riftbound</a></li>
+          <li><a href="#selection">One Piece</a></li>
+          <li><a href="#selection">Accessories</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>The Shop</h4>
+        <ul>
+          <li><a href="#membership">Membership</a></li>
+          <li><a href="#calendar">Calendar</a></li>
+          <li><a href="#wall">The Wall</a></li>
+          <li><a href="#visit">Visit &amp; hours</a></li>
+          <li><a href="https://www.redhearttcg.com/" target="_blank" rel="noopener">Shop online ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="https://maps.google.com/?q=988+El+Camino+Real+Suite+1+South+San+Francisco+CA+94080" target="_blank" rel="noopener">988 El Camino Real, Ste 1<br>South San Francisco, CA 94080</a></li>
+          <li><a href="tel:+15107478696">510‑747‑8696</a></li>
+          <li><a href="mailto:redhearttcg@outlook.com">redhearttcg@outlook.com</a></li>
+          <li><a href="https://instagram.com/redhearttcg" target="_blank" rel="noopener">@redhearttcg ↗</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="bigmark" aria-hidden="true">Red Heart TCG</div>
+
+    <div class="bot">
+      <span>© <span id="yr">2026</span> Red Heart TCG LLC · South San Francisco, CA</span>
+      <span>M–Th 12–10 · Fri–Sun 10–10</span>
+    </div>
+  </div>
+</footer>
+
+<a class="totop" id="totop" href="#top" aria-label="Back to top">
+  <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M10 16V4M10 4 4.5 9.5M10 4l5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</a>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ==========================================================
+     EDIT ME — weekly schedule
+     ----------------------------------------------------------
+     One object per day, keyed 0 = Sunday … 6 = Saturday.
+     Each event:  { name, time, price, tag, hot }
+       hot: true  -> red pill (use for the headline event)
+     Leave the array empty for a day with nothing on it, or use
+     { soon: true, name: "..." } for a "coming soon" slot.
+     ========================================================== */
+  var SCHEDULE = {
+    0: [ {soon:true, name:"Open play — schedule coming soon"} ],
+    1: [ {soon:true, name:"Open play — schedule coming soon"} ],
+    2: [ {soon:true, name:"Open play — schedule coming soon"} ],
+    3: [ {name:"Play! Pokémon League", time:"5:00 – 8:00 PM", price:"Confirmed", hot:true} ],
+    4: [ {soon:true, name:"Open play — schedule coming soon"} ],
+    5: [ {soon:true, name:"Organized play launching"} ],
+    6: [ {soon:true, name:"Organized play launching"} ]
+  };
+
+  var DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  var SHORT = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+
+  /* ---------- shop-local time (America/Los_Angeles) ---------- */
+  function shopNow(){
+    try{
+      var s = new Date().toLocaleString("en-US",{timeZone:"America/Los_Angeles"});
+      var d = new Date(s);
+      if(!isNaN(d.getTime())) return d;
+    }catch(e){}
+    return new Date();
+  }
+
+  /* ---------- open / closed indicator ---------- */
+  var OPEN = {0:[10,22],1:[12,22],2:[12,22],3:[12,22],4:[12,22],5:[10,22],6:[10,22]};
+  function fmt(h){ var ap = h>=12?"pm":"am", hh = h%12||12; return hh+ap; }
+  function updateOpen(){
+    var n = shopNow(), d = n.getDay(), mins = n.getHours()*60 + n.getMinutes();
+    var span = OPEN[d], open = mins >= span[0]*60 && mins < span[1]*60;
+    var dot = document.getElementById("openDot"), txt = document.getElementById("openText");
+    if(!dot || !txt) return;
+    if(open){
+      dot.classList.remove("shut");
+      txt.textContent = "Open now · till " + fmt(span[1]);
+    }else{
+      dot.classList.add("shut");
+      var nd = mins < span[0]*60 ? d : (d+1)%7;
+      txt.textContent = "Closed · opens " + (nd===d ? "" : SHORT[nd]+" ") + fmt(OPEN[nd][0]);
+    }
+    var rows = document.querySelectorAll("#hoursBody tr");
+    for(var i=0;i<rows.length;i++){
+      rows[i].classList.toggle("now", Number(rows[i].getAttribute("data-d")) === d);
+    }
+  }
+
+  /* ---------- calendar render ---------- */
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function buildCalendar(){
+    var cal = document.getElementById("cal");
+    if(!cal) return;
+    var today = shopNow().getDay(), html = "";
+    // start the week on Monday
+    var order = [1,2,3,4,5,6,0];
+    for(var i=0;i<order.length;i++){
+      var d = order[i], evs = SCHEDULE[d] || [], body = "";
+      for(var j=0;j<evs.length;j++){
+        var e = evs[j];
+        if(e.soon){
+          body += '<div class="ev soon"><b>'+esc(e.name)+'</b></div>';
+        }else{
+          var meta = "";
+          if(e.time)  meta += '<i'+(e.hot?' class="hot"':'')+'>'+esc(e.time)+'</i>';
+          if(e.price) meta += '<i>'+esc(e.price)+'</i>';
+          if(e.tag)   meta += '<i>'+esc(e.tag)+'</i>';
+          body += '<div class="ev"><b>'+esc(e.name)+'</b>'+(meta?'<div class="meta">'+meta+'</div>':'')+'</div>';
+        }
+      }
+      html += '<div class="day'+(d===today?' today':'')+'">'
+            +   '<div class="dh"><b>'+SHORT[d]+'</b><span>'+(d===today?"Today":DAYS[d])+'</span></div>'
+            +   '<div class="evs">'+body+'</div>'
+            + '</div>';
+    }
+    cal.innerHTML = html;
+  }
+
+  /* ---------- sticky header ---------- */
+  var hdr = document.getElementById("hdr"), totop = document.getElementById("totop");
+  function onScroll(){
+    var y = window.pageYOffset || document.documentElement.scrollTop;
+    if(hdr) hdr.classList.toggle("stuck", y > 12);
+    if(totop) totop.classList.toggle("on", y > 900);
+  }
+
+  /* ---------- selection dropdown ---------- */
+  var drop = document.getElementById("drop"), dropBtn = document.getElementById("dropBtn");
+  function closeDrop(){
+    if(!drop) return;
+    drop.classList.remove("open");
+    if(dropBtn) dropBtn.setAttribute("aria-expanded","false");
+  }
+  if(drop && dropBtn){
+    dropBtn.addEventListener("click", function(e){
+      e.stopPropagation();
+      var open = drop.classList.toggle("open");
+      dropBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    drop.addEventListener("mouseenter", function(){
+      drop.classList.add("open"); dropBtn.setAttribute("aria-expanded","true");
+    });
+    drop.addEventListener("mouseleave", closeDrop);
+    document.addEventListener("click", function(e){ if(!drop.contains(e.target)) closeDrop(); });
+  }
+
+  /* ---------- mobile drawer ---------- */
+  var burger = document.getElementById("burger"), drawer = document.getElementById("drawer");
+  function setMenu(on){
+    document.body.classList.toggle("menu-open", on);
+    document.body.style.overflow = on ? "hidden" : "";
+    if(burger){
+      burger.setAttribute("aria-expanded", on ? "true" : "false");
+      burger.setAttribute("aria-label", on ? "Close menu" : "Open menu");
+    }
+    if(drawer) drawer.setAttribute("aria-hidden", on ? "false" : "true");
+  }
+  if(burger) burger.addEventListener("click", function(){ setMenu(!document.body.classList.contains("menu-open")); });
+  if(drawer){
+    var closers = drawer.querySelectorAll("[data-close], .btn");
+    for(var c=0;c<closers.length;c++) closers[c].addEventListener("click", function(){ setMenu(false); });
+  }
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape"){ setMenu(false); closeDrop(); }
+  });
+
+  /* ---------- smooth anchor scroll with header offset ---------- */
+  document.addEventListener("click", function(e){
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if(!a) return;
+    var id = a.getAttribute("href");
+    if(id === "#" || id.length < 2) return;
+    var t = document.querySelector(id);
+    if(!t) return;
+    e.preventDefault();
+    closeDrop(); setMenu(false);
+    var off = (hdr ? hdr.offsetHeight : 0) + 8;
+    var y = t.getBoundingClientRect().top + (window.pageYOffset || 0) - (id === "#top" ? 9999 : off);
+    window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+  });
+
+  /* ---------- selection filters ---------- */
+  var fBtns = document.querySelectorAll(".filters button");
+  for(var f=0; f<fBtns.length; f++){
+    fBtns[f].addEventListener("click", function(){
+      var val = this.getAttribute("data-f");
+      for(var k=0;k<fBtns.length;k++) fBtns[k].setAttribute("aria-pressed", fBtns[k]===this ? "true" : "false");
+      var cards = document.querySelectorAll("#grid .card");
+      for(var i=0;i<cards.length;i++){
+        var cats = cards[i].getAttribute("data-cat") || "";
+        cards[i].classList.toggle("hide", val !== "all" && cats.indexOf(val) === -1);
+      }
+    });
+  }
+
+  /* ---------- reveal on scroll ---------- */
+  function initReveal(){
+    var els = document.querySelectorAll(".reveal");
+    if(!("IntersectionObserver" in window)){
+      for(var i=0;i<els.length;i++) els[i].classList.add("in");
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en, idx){
+        if(en.isIntersecting){
+          var el = en.target;
+          setTimeout(function(){ el.classList.add("in"); }, Math.min(idx * 70, 280));
+          io.unobserve(el);
+        }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
+    for(var j=0;j<els.length;j++) io.observe(els[j]);
+  }
+
+  /* ---------- boot ---------- */
+  function init(){
+    var yr = document.getElementById("yr");
+    if(yr) yr.textContent = new Date().getFullYear();
+    buildCalendar();
+    updateOpen();
+    setInterval(updateOpen, 60000);
+    initReveal();
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive:true });
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+</body>
+</html>
