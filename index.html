@@ -114,9 +114,7 @@ p{margin:0}
 .utility .u-list{display:flex;align-items:center;gap:22px;min-width:0;white-space:nowrap}
 .utility .u-list:first-child{flex:none}
 .utility a:hover{color:var(--bone)}
-.dot{width:5px;height:5px;border-radius:50%;background:#4ADE80;display:inline-block;flex:none;box-shadow:0 0 0 3px rgba(74,222,128,.18)}
-.dot.shut{background:#8A8A8A;box-shadow:0 0 0 3px rgba(138,138,138,.15)}
-#openState{display:inline-flex;align-items:center;gap:8px;color:var(--bone-2);font-weight:600}
+#openState{display:inline-flex;align-items:center;color:var(--bone);font-weight:600}
 @media(max-width:900px){.utility .u-hide{display:none}}
 @media(max-width:560px){.utility .wrap{gap:12px}.utility .u-tel{display:none}}
 
@@ -204,24 +202,38 @@ body.menu-open .drawer{transform:none}
 /* ============================================================
    HERO
    ============================================================ */
-.hero{position:relative;min-height:min(760px,100dvh);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
-.hero-bg{position:absolute;inset:0;z-index:-2}
-.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:52% 42%;filter:saturate(.85) contrast(1.05)}
-.hero-bg::after{
-  content:"";position:absolute;inset:0;
-  background:
-    linear-gradient(180deg,rgba(11,11,13,.86) 0%,rgba(11,11,13,.35) 34%,rgba(11,11,13,.78) 72%,var(--ink) 100%),
-    radial-gradient(120% 90% at 78% 30%,rgba(196,16,42,.24),transparent 60%);
+.hero{background:#0B0B0D;overflow:hidden}
+.hero-grid{
+  display:grid;grid-template-columns:minmax(0,1.05fr) minmax(260px,.9fr);
+  gap:clamp(20px,3vw,40px);align-items:center;
+  padding-top:clamp(24px,4vw,56px);
 }
-.hero .wrap{padding-block:clamp(48px,9vw,96px);position:relative;z-index:2;width:100%}
+.hero-copy{min-width:0}
 .hero h1{
-  font-family:var(--display);text-transform:uppercase;
-  font-size:clamp(52px,11.5vw,152px);line-height:.86;letter-spacing:-.015em;
-  margin:22px 0 0;max-width:14ch;
+  font-family:var(--sans);font-weight:600;text-transform:none;
+  font-size:clamp(36px,4.6vw,64px);line-height:1.08;letter-spacing:-0.025em;
+  color:var(--bone);text-wrap:balance;margin:0;max-width:16ch;
 }
-.hero h1 em{font-style:normal;color:var(--red-hot);display:block}
-.hero .lede{margin-top:26px;max-width:60ch;font-size:clamp(15px,1.75vw,19px);color:var(--bone-2);line-height:1.65}
-.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero .lede{
+  margin-top:16px;max-width:42ch;font-size:17px;line-height:1.55;color:var(--bone);
+}
+.hero-addr{margin-top:14px;font-size:15px;font-weight:600;color:var(--bone);letter-spacing:0}
+.hero .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hero .btn{
+  border-radius:8px;min-height:44px;padding:10px 16px;
+  font-size:15px;font-weight:600;letter-spacing:0;text-transform:none;
+}
+.hero .btn--ghost{background:#111318;border:1px solid rgba(239,231,218,.16);color:var(--bone)}
+.hero-photo{
+  margin:0;border-radius:10px;overflow:hidden;background:#111318;
+  border:1px solid rgba(239,231,218,.14);aspect-ratio:4/5;
+}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:52% 42%;display:block}
+@media(max-width:800px){
+  .hero-grid{grid-template-columns:1fr;padding-top:20px}
+  .hero-photo{aspect-ratio:16/10;max-height:280px}
+  .hero h1{font-size:34px}
+}
 
 .herostats{
   margin-top:clamp(38px,6vw,60px);border-top:1px solid var(--line);
@@ -486,7 +498,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 10px)}
 <div class="utility">
   <div class="wrap">
     <div class="u-list">
-      <span id="openState"><span class="dot" id="openDot"></span><span id="openText">Open now</span></span>
+      <span id="openState"><span id="openText">Open now</span></span>
       <span class="u-hide">M–Th 12pm–10pm &nbsp;·&nbsp; Fri–Sun 10am–10pm</span>
     </div>
     <div class="u-list">
@@ -564,18 +576,21 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 10px)}
 
 <!-- ============ HERO ============ -->
 <section class="hero">
-  <div class="hero-bg">
-    <img src="https://images.squarespace-cdn.com/content/v1/69ea5bfbf5d5007088dd5649/d1238e28-a516-4eb6-9f4e-534b64b6e7a5/Display+picture.jpg?format=2500w" alt="Inside Red Heart TCG: a long row of lit display cases packed with graded and raw singles">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1>Where the Bay comes to play.</h1>
+      <p class="lede">Pokémon, Yu‑Gi‑Oh!, Magic, Riftbound and One Piece — singles priced daily, sealed product, graded slabs and every sleeve, binder and deck box worth carrying. Seven days a week, open till 10.</p>
+      <p class="hero-addr">988 El Camino Real · South San Francisco</p>
+      <div class="acts">
+        <a class="btn btn--red" href="singles.html">Browse Singles</a>
+        <a class="btn btn--ghost" href="#selection">See the Selection</a>
+      </div>
+    </div>
+    <figure class="hero-photo">
+      <img src="https://images.squarespace-cdn.com/content/v1/69ea5bfbf5d5007088dd5649/d1238e28-a516-4eb6-9f4e-534b64b6e7a5/Display+picture.jpg?format=2500w" alt="Inside Red Heart TCG: a long row of lit display cases packed with graded and raw singles">
+    </figure>
   </div>
   <div class="wrap">
-    <p class="eyebrow"><span class="num">988</span> El Camino Real · South San Francisco</p>
-    <h1>Where the Bay<em>comes to play.</em></h1>
-    <p class="lede">Pokémon, Yu‑Gi‑Oh!, Magic, Riftbound and One Piece — singles priced daily, sealed product, graded slabs and every sleeve, binder and deck box worth carrying. Seven days a week, open till 10.</p>
-    <div class="acts">
-      <a class="btn btn--red" href="#selection">See the selection <span class="arw">→</span></a>
-      <a class="btn btn--ghost" href="singles.html">Browse singles <span class="arw">→</span></a>
-      <a class="btn btn--ghost" href="#calendar">This week at the shop</a>
-    </div>
     <div class="herostats">
       <div><b>5 Games</b><span>Under one roof</span></div>
       <div><b>7 Days</b><span>Open every week</span></div>
@@ -992,13 +1007,11 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 10px)}
   function updateOpen(){
     var n = shopNow(), d = n.getDay(), mins = n.getHours()*60 + n.getMinutes();
     var span = OPEN[d], open = mins >= span[0]*60 && mins < span[1]*60;
-    var dot = document.getElementById("openDot"), txt = document.getElementById("openText");
-    if(!dot || !txt) return;
+    var txt = document.getElementById("openText");
+    if(!txt) return;
     if(open){
-      dot.classList.remove("shut");
       txt.textContent = "Open now · till " + fmt(span[1]);
     }else{
-      dot.classList.add("shut");
       var nd = mins < span[0]*60 ? d : (d+1)%7;
       txt.textContent = "Closed · opens " + (nd===d ? "" : SHORT[nd]+" ") + fmt(OPEN[nd][0]);
     }
