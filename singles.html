@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Singles — Red Heart TCG</title>
-<meta name="description" content="Pokémon, Yu-Gi-Oh!, Magic, One Piece, and Riftbound singles at Red Heart TCG, 988 El Camino Real, South San Francisco. Hold a card for in-store pickup or leave an offer.">
+<meta name="description" content="Pokémon, Yu-Gi-Oh!, Magic, One Piece, and Riftbound singles at Red Heart TCG, 988 El Camino Real, South San Francisco. Hold a card for in-store pickup, or leave an offer on cards over $100.">
 <meta property="og:title" content="Singles — Red Heart TCG">
-<meta property="og:description" content="Pokémon, Yu-Gi-Oh!, Magic, One Piece, and Riftbound singles at 988 El Camino Real. Hold a card for in-store pickup or leave an offer.">
+<meta property="og:description" content="Pokémon, Yu-Gi-Oh!, Magic, One Piece, and Riftbound singles at 988 El Camino Real. Hold a card for pickup, or leave an offer on cards over $100.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0B0B0D">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
@@ -40,7 +40,7 @@
   --ease:cubic-bezier(.23,1,.32,1);
 }
 *,*::before,*::after{box-sizing:border-box}
-html{color-scheme:dark;scroll-padding-top:calc(var(--nav-h) + 8px);-webkit-text-size-adjust:100%}
+html{color-scheme:dark;scroll-padding-top:calc(env(safe-area-inset-top) + var(--util-h) + var(--nav-h) + 8px);-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:clip}
 body{
   margin:0;background:var(--ink);color:var(--bone);
   font-family:var(--sans);font-size:16px;line-height:1.55;
@@ -58,7 +58,7 @@ p{margin:0}
 ::selection{background:var(--red);color:#fff}
 [hidden]{display:none !important}
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:var(--pad);min-width:0}
+.wrap{width:100%;max-width:var(--maxw);margin-inline:auto;min-width:0;padding-left:max(var(--pad), env(safe-area-inset-left));padding-right:max(var(--pad), env(safe-area-inset-right))}
 main{min-width:0}
 .num{font-variant-numeric:tabular-nums;letter-spacing:0}
 
@@ -81,7 +81,14 @@ main{min-width:0}
 .utility a:hover{color:var(--bone)}
 @media(max-width:700px){.u-hide{display:none}}
 
-.chrome{position:sticky;top:0;z-index:85}
+.chrome{
+  position:sticky;top:0;z-index:85;
+  padding-top:env(safe-area-inset-top);
+}
+.chrome::before{
+  content:"";position:absolute;top:0;left:0;right:0;
+  height:env(safe-area-inset-top);background:var(--ink);pointer-events:none;
+}
 .hdr{
   position:relative;z-index:1;
   background:rgba(11,11,13,.78);
@@ -89,10 +96,10 @@ main{min-width:0}
   -webkit-backdrop-filter:blur(16px) saturate(1.3);
   border-bottom:1px solid var(--line-2);
 }
-.hdr .wrap{display:flex;align-items:center;gap:14px;height:var(--nav-h)}
-.nav{display:flex;align-items:center;gap:4px;margin-left:auto}
+.hdr .wrap{display:flex;align-items:center;gap:16px;height:var(--nav-h);min-width:0}
+.nav{display:flex;align-items:center;gap:8px;margin-left:auto}
 .nav a{
-  display:inline-flex;align-items:center;padding:10px 15px;border-radius:100px;
+  display:inline-flex;align-items:center;padding:0 16px;min-height:44px;border-radius:100px;
   font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--bone-2);
 }
 .nav a[aria-current="page"]{color:var(--bone);background:rgba(239,231,218,.08)}
@@ -122,7 +129,10 @@ body.menu-open .burger span:nth-child(2){transform:translateY(-3px) rotate(-45de
 .drawer{
   position:fixed;inset:0;z-index:65;background:var(--ink);
   height:100dvh;max-height:100dvh;
-  padding:calc(var(--util-h) + var(--nav-h) + 20px) var(--pad) max(16px, env(safe-area-inset-bottom));
+  padding-top:calc(env(safe-area-inset-top) + var(--util-h) + var(--nav-h) + 20px);
+  padding-right:max(var(--pad), env(safe-area-inset-right));
+  padding-bottom:max(24px, env(safe-area-inset-bottom));
+  padding-left:max(var(--pad), env(safe-area-inset-left));
   transform:translateY(-100%);transition:transform .28s var(--ease);
   overflow-y:auto;overscroll-behavior:contain;
 }
@@ -130,7 +140,7 @@ body.menu-open .drawer{transform:none}
 .drawer nav{display:flex;flex-direction:column;border-top:1px solid var(--line-2)}
 .drawer nav a{
   font-family:var(--display);font-size:clamp(36px,10vw,56px);text-transform:uppercase;
-  padding:16px 0;border-bottom:1px solid var(--line-2);line-height:.95;
+  min-height:44px;padding:16px 0;border-bottom:1px solid var(--line-2);line-height:.95;
 }
 .drawer nav a[aria-current="page"]{box-shadow:inset 3px 0 0 var(--red);padding-left:14px}
 .drawer .dinfo{padding-top:22px;font-size:14px;color:var(--bone-3);line-height:1.7}
@@ -218,6 +228,7 @@ body.menu-open .drawer{transform:none}
 .board[data-view="grid"] .art{aspect-ratio:63/88;padding:8px}
 .board[data-view="grid"] .act{display:flex;flex-direction:column;gap:8px}
 .board[data-view="grid"] .pair{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.board[data-view="grid"] .pair--solo{grid-template-columns:1fr}
 .board[data-view="grid"] .mini{width:100%}
 .board[data-view="list"]{display:flex;flex-direction:column}
 .board[data-view="list"] .item{
@@ -240,7 +251,8 @@ body.menu-open .drawer{transform:none}
 .scrim{position:fixed;inset:0;z-index:75;background:rgba(8,8,10,.62);opacity:0;transition:opacity .2s var(--ease)}
 .scrim.on{opacity:1}
 .bag{
-  position:fixed;top:calc(var(--util-h) + var(--nav-h));right:0;bottom:0;z-index:80;width:min(400px,100%);
+  position:fixed;top:calc(env(safe-area-inset-top) + var(--util-h) + var(--nav-h));right:0;bottom:0;z-index:80;width:min(400px,100%);
+  padding-right:env(safe-area-inset-right);
   background:var(--ink-2);border-left:1px solid var(--line);color:var(--bone);
   display:flex;flex-direction:column;
   transform:translateX(100%);transition:transform .24s cubic-bezier(.32,.72,0,1);
@@ -343,19 +355,22 @@ dialog::backdrop{background:rgba(8,8,10,.72)}
   .board[data-view="list"] .item{grid-template-columns:minmax(0,1fr);gap:10px}
   .board[data-view="list"] .act{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px}
   .board[data-view="list"] .pair{display:grid;grid-template-columns:1fr 1fr}
+  .board[data-view="list"] .pair--solo{grid-template-columns:1fr}
   .board[data-view="list"] .price{text-align:left}
 }
 @media(max-width:640px){
   :root{--pad:16px;--nav-h:56px}
+  html{scroll-padding-top:calc(env(safe-area-inset-top) + var(--nav-h) + 8px)}
   .utility{display:none}
   .burger{display:none}
   .brand .wm{display:none}
   .chip{width:36px;height:36px}
-  .hdr .wrap{height:56px;gap:6px}
-  .nav{display:flex;margin-left:auto;gap:0}
+  .hdr .wrap{height:56px;gap:10px}
+  .drawer{padding-top:calc(env(safe-area-inset-top) + var(--nav-h) + 16px)}
+  .nav{display:flex;margin-left:auto;gap:8px}
   .nav a[href="index.html#selection"]{display:none}
-  .nav a{padding:0 10px;min-height:44px;font-size:12px;letter-spacing:.08em}
-  .bag-btn{min-height:44px;margin-left:2px;padding:0 12px;font-size:12px;letter-spacing:.08em}
+  .nav a{padding:0 14px;min-height:44px;font-size:13px;letter-spacing:.1em}
+  .bag-btn{min-height:44px;margin-left:10px;padding:0 16px;font-size:13px;letter-spacing:.08em}
   .pagehead{padding-top:12px}
   .pagehead h1{font-size:34px}
   .lede{margin-top:6px}
@@ -365,8 +380,10 @@ dialog::backdrop{background:rgba(8,8,10,.72)}
   .board[data-view="grid"]{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
 }
 @media(max-width:420px){
-  .nav a{padding:0 6px;letter-spacing:.04em;font-size:11px}
-  .bag-btn{padding:0 8px 0 10px;letter-spacing:.04em;font-size:11px}
+  .hdr .wrap{gap:8px}
+  .nav{gap:4px}
+  .nav a{padding:0 12px;letter-spacing:.08em;font-size:12.5px}
+  .bag-btn{margin-left:6px;padding:0 14px;letter-spacing:.06em;font-size:12.5px}
 }
 @media(hover:hover) and (pointer:fine){
   .nav a:hover,.bag-btn:hover,.x:hover,.texty:hover{color:var(--bone);background:rgba(239,231,218,.06)}
@@ -404,7 +421,6 @@ body.menu-open .drawer{visibility:visible}
       <a href="index.html">Home</a>
       <a href="index.html#selection">Shop</a>
       <a href="singles.html" aria-current="page">Singles</a>
-      <a href="index.html#login">Log In</a>
     </nav>
     <button class="bag-btn" id="bagBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="bag">
       Bag <span class="n" id="bagCount">0</span>
@@ -421,7 +437,6 @@ body.menu-open .drawer{visibility:visible}
     <a href="index.html" data-close>Home</a>
     <a href="index.html#selection" data-close>Shop</a>
     <a href="singles.html" aria-current="page">Singles</a>
-    <a href="index.html#login" data-close>Log In</a>
   </nav>
   <div class="dinfo">
     988 El Camino Real, Suite 1<br>South San Francisco, CA 94080<br>
@@ -433,7 +448,7 @@ body.menu-open .drawer{visibility:visible}
   <div class="wrap">
     <div class="pagehead">
       <h1>Singles</h1>
-      <p class="lede">Pokémon, Yu‑Gi‑Oh!, Magic, One Piece, and Riftbound. Hold a card for pickup at 988 El Camino Real, or leave an offer for the counter.</p>
+      <p class="lede">Pokémon, Yu‑Gi‑Oh!, Magic, One Piece, and Riftbound. Hold a card for pickup at 988 El Camino Real, or leave an offer on cards over $100.</p>
       <p class="notice">In the case at 988 El Camino Real. Call the shop if you want one held.</p>
     </div>
 
@@ -639,7 +654,12 @@ const state = {game:"all", q:"", pills:new Set(), sort:"feat", view:"grid"};
 let bag = [];
 try {
   const saved = JSON.parse(sessionStorage.getItem("rh-pickup-bag") || "[]");
-  if (Array.isArray(saved)) bag = saved.filter(x => x && CARDS.some(c => c.id === x.id) && (x.mode === "hold" || x.mode === "offer"));
+  if (Array.isArray(saved)) bag = saved.filter(x => {
+    const c = x && CARDS.find(card => card.id === x.id);
+    if (!c) return false;
+    if (x.mode === "hold") return true;
+    return x.mode === "offer" && c.price > 100;
+  });
 } catch (e) { bag = []; }
 
 const qEl = document.getElementById("q");
@@ -661,8 +681,12 @@ function hitQuery(c){
   if (!n) return true;
   return [c.name, c.set, c.num].some(v => norm(v).includes(n));
 }
+function canOffer(c){ return !!(c && c.price > 100); }
 function hitPills(c){
-  for (const p of state.pills) if (!c.tags.includes(p)) return false;
+  for (const p of state.pills) {
+    if (p === "offer") { if (!canOffer(c)) return false; }
+    else if (!c.tags.includes(p)) return false;
+  }
   return true;
 }
 function matched(c){ return hitQuery(c) && hitPills(c); }
@@ -717,6 +741,12 @@ function writeURL(){
   history.replaceState(null, "", s ? "?" + s + location.hash : location.pathname + location.hash);
 }
 
+function fillActions(parent, c){
+  const buttons = [actionButton(c.id, "hold", "+ Hold")];
+  if (canOffer(c)) buttons.push(actionButton(c.id, "offer", "Offer"));
+  parent.classList.toggle("pair--solo", buttons.length === 1);
+  parent.replaceChildren(...buttons);
+}
 function actionButton(id, mode, label){
   const b = document.createElement("button");
   b.type = "button";
@@ -794,7 +824,7 @@ function paint(){
     price.textContent = money.format(c.price);
     const pair = document.createElement("div");
     pair.className = "pair";
-    pair.append(actionButton(c.id, "hold", "+ Hold"), actionButton(c.id, "offer", "Offer"));
+    fillActions(pair, c);
     act.append(price, pair);
     item.append(hit, act);
     board.append(item);
@@ -818,6 +848,7 @@ function setHold(id){
   paint();
 }
 function setOffer(id, amount){
+  if (!canOffer(card(id))) return;
   bag = bag.filter(x => x.id !== id);
   bag.push({id, mode:"offer", amount});
   saveBag();
@@ -921,8 +952,7 @@ function fillInspect(c){
   document.getElementById("inspectPrice").textContent = money.format(c.price);
   const note = document.getElementById("inspectNote");
   note.textContent = c.note || "Pickup at 988 El Camino Real, Suite 1.";
-  const acts = document.getElementById("inspectActs");
-  acts.replaceChildren(actionButton(c.id, "hold", "+ Hold"), actionButton(c.id, "offer", "Offer"));
+  fillActions(document.getElementById("inspectActs"), c);
 }
 function openCard(id, opener){
   const c = card(id);
@@ -935,7 +965,7 @@ function openCard(id, opener){
 
 function openOffer(id, opener){
   const c = card(id);
-  if (!c) return;
+  if (!canOffer(c)) return;
   offerId = id;
   bagReturn = opener || null;
   const row = bag.find(x => x.id === id && x.mode === "offer");
@@ -1122,6 +1152,10 @@ document.getElementById("offerForm").addEventListener("submit", e => {
   const raw = input.value.replace(/[^0-9.]/g, "");
   const n = Math.round(Number(raw));
   const err = document.getElementById("offerErr");
+  if (!canOffer(card(offerId))) {
+    offerDlg.close();
+    return;
+  }
   if (!n || n < 1) {
     input.setAttribute("aria-invalid", "true");
     err.textContent = "Enter a dollar amount.";
