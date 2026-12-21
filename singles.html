@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Singles — Red Heart TCG</title>
-<meta name="description" content="Pokémon, Yu-Gi-Oh!, Magic, One Piece, and Riftbound singles at Red Heart TCG, 988 El Camino Real, South San Francisco. Hold a card for in-store pickup or leave an offer.">
+<meta name="description" content="Pokémon, Yu-Gi-Oh!, Magic, One Piece, and Riftbound singles at Red Heart TCG, 988 El Camino Real, South San Francisco. Hold a card for in-store pickup, or leave an offer on cards over $100.">
 <meta property="og:title" content="Singles — Red Heart TCG">
-<meta property="og:description" content="Pokémon, Yu-Gi-Oh!, Magic, One Piece, and Riftbound singles at 988 El Camino Real. Hold a card for in-store pickup or leave an offer.">
+<meta property="og:description" content="Pokémon, Yu-Gi-Oh!, Magic, One Piece, and Riftbound singles at 988 El Camino Real. Hold a card for pickup, or leave an offer on cards over $100.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0B0B0D">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
@@ -228,6 +228,7 @@ body.menu-open .drawer{transform:none}
 .board[data-view="grid"] .art{aspect-ratio:63/88;padding:8px}
 .board[data-view="grid"] .act{display:flex;flex-direction:column;gap:8px}
 .board[data-view="grid"] .pair{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.board[data-view="grid"] .pair--solo{grid-template-columns:1fr}
 .board[data-view="grid"] .mini{width:100%}
 .board[data-view="list"]{display:flex;flex-direction:column}
 .board[data-view="list"] .item{
@@ -354,6 +355,7 @@ dialog::backdrop{background:rgba(8,8,10,.72)}
   .board[data-view="list"] .item{grid-template-columns:minmax(0,1fr);gap:10px}
   .board[data-view="list"] .act{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px}
   .board[data-view="list"] .pair{display:grid;grid-template-columns:1fr 1fr}
+  .board[data-view="list"] .pair--solo{grid-template-columns:1fr}
   .board[data-view="list"] .price{text-align:left}
 }
 @media(max-width:640px){
@@ -446,7 +448,7 @@ body.menu-open .drawer{visibility:visible}
   <div class="wrap">
     <div class="pagehead">
       <h1>Singles</h1>
-      <p class="lede">Pokémon, Yu‑Gi‑Oh!, Magic, One Piece, and Riftbound. Hold a card for pickup at 988 El Camino Real, or leave an offer for the counter.</p>
+      <p class="lede">Pokémon, Yu‑Gi‑Oh!, Magic, One Piece, and Riftbound. Hold a card for pickup at 988 El Camino Real, or leave an offer on cards over $100.</p>
       <p class="notice">In the case at 988 El Camino Real. Call the shop if you want one held.</p>
     </div>
 
@@ -652,7 +654,12 @@ const state = {game:"all", q:"", pills:new Set(), sort:"feat", view:"grid"};
 let bag = [];
 try {
   const saved = JSON.parse(sessionStorage.getItem("rh-pickup-bag") || "[]");
-  if (Array.isArray(saved)) bag = saved.filter(x => x && CARDS.some(c => c.id === x.id) && (x.mode === "hold" || x.mode === "offer"));
+  if (Array.isArray(saved)) bag = saved.filter(x => {
+    const c = x && CARDS.find(card => card.id === x.id);
+    if (!c) return false;
+    if (x.mode === "hold") return true;
+    return x.mode === "offer" && c.price > 100;
+  });
 } catch (e) { bag = []; }
 
 const qEl = document.getElementById("q");
@@ -674,8 +681,12 @@ function hitQuery(c){
   if (!n) return true;
   return [c.name, c.set, c.num].some(v => norm(v).includes(n));
 }
+function canOffer(c){ return !!(c && c.price > 100); }
 function hitPills(c){
-  for (const p of state.pills) if (!c.tags.includes(p)) return false;
+  for (const p of state.pills) {
+    if (p === "offer") { if (!canOffer(c)) return false; }
+    else if (!c.tags.includes(p)) return false;
+  }
   return true;
 }
 function matched(c){ return hitQuery(c) && hitPills(c); }
@@ -730,6 +741,12 @@ function writeURL(){
   history.replaceState(null, "", s ? "?" + s + location.hash : location.pathname + location.hash);
 }
 
+function fillActions(parent, c){
+  const buttons = [actionButton(c.id, "hold", "+ Hold")];
+  if (canOffer(c)) buttons.push(actionButton(c.id, "offer", "Offer"));
+  parent.classList.toggle("pair--solo", buttons.length === 1);
+  parent.replaceChildren(...buttons);
+}
 function actionButton(id, mode, label){
   const b = document.createElement("button");
   b.type = "button";
@@ -807,7 +824,7 @@ function paint(){
     price.textContent = money.format(c.price);
     const pair = document.createElement("div");
     pair.className = "pair";
-    pair.append(actionButton(c.id, "hold", "+ Hold"), actionButton(c.id, "offer", "Offer"));
+    fillActions(pair, c);
     act.append(price, pair);
     item.append(hit, act);
     board.append(item);
@@ -831,6 +848,7 @@ function setHold(id){
   paint();
 }
 function setOffer(id, amount){
+  if (!canOffer(card(id))) return;
   bag = bag.filter(x => x.id !== id);
   bag.push({id, mode:"offer", amount});
   saveBag();
@@ -934,8 +952,7 @@ function fillInspect(c){
   document.getElementById("inspectPrice").textContent = money.format(c.price);
   const note = document.getElementById("inspectNote");
   note.textContent = c.note || "Pickup at 988 El Camino Real, Suite 1.";
-  const acts = document.getElementById("inspectActs");
-  acts.replaceChildren(actionButton(c.id, "hold", "+ Hold"), actionButton(c.id, "offer", "Offer"));
+  fillActions(document.getElementById("inspectActs"), c);
 }
 function openCard(id, opener){
   const c = card(id);
@@ -948,7 +965,7 @@ function openCard(id, opener){
 
 function openOffer(id, opener){
   const c = card(id);
-  if (!c) return;
+  if (!canOffer(c)) return;
   offerId = id;
   bagReturn = opener || null;
   const row = bag.find(x => x.id === id && x.mode === "offer");
@@ -1135,6 +1152,10 @@ document.getElementById("offerForm").addEventListener("submit", e => {
   const raw = input.value.replace(/[^0-9.]/g, "");
   const n = Math.round(Number(raw));
   const err = document.getElementById("offerErr");
+  if (!canOffer(card(offerId))) {
+    offerDlg.close();
+    return;
+  }
   if (!n || n < 1) {
     input.setAttribute("aria-invalid", "true");
     err.textContent = "Enter a dollar amount.";
