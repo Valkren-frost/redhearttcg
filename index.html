@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111318">
 <meta name="color-scheme" content="dark">
 <title>Red Heart TCG, South San Francisco</title>
@@ -49,7 +49,7 @@
   --font:"Geist",ui-sans-serif,system-ui,sans-serif;
 }
 *{box-sizing:border-box}
-html{overflow-x:clip}
+html{overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{
   margin:0;
   background:var(--bg);
@@ -76,8 +76,14 @@ a{color:inherit}
   background:var(--ink);color:var(--bg);padding:8px 12px;border-radius:6px;
   font-weight:700;text-decoration:none
 }
-.skip:focus{top:8px}
-.wrap{width:min(1120px,calc(100% - 40px));margin-inline:auto}
+.skip:focus{top:calc(8px + env(safe-area-inset-top))}
+.wrap{
+  width:min(1120px,100%);
+  margin-inline:auto;
+  padding-left:max(20px, env(safe-area-inset-left));
+  padding-right:max(20px, env(safe-area-inset-right))
+}
+section[id]{scroll-margin-top:calc(env(safe-area-inset-top) + 66px)}
 h1,h2,h3{text-wrap:balance}
 p{text-wrap:pretty}
 h1{
@@ -98,6 +104,7 @@ h3{margin:0;font-size:14px;font-weight:700;letter-spacing:-0.01em;line-height:1.
 
 .hdr{
   position:sticky;top:0;z-index:30;
+  padding-top:env(safe-area-inset-top);
   background:var(--bg);
   border-bottom:1px solid var(--line)
 }
@@ -106,12 +113,12 @@ h3{margin:0;font-size:14px;font-weight:700;letter-spacing:-0.01em;line-height:1.
 .brand img{width:32px;height:32px;border-radius:4px;flex:none}
 .brand span{white-space:nowrap}
 .desk{display:flex;gap:18px}
-.desk a{text-decoration:none;color:var(--muted)}
+.desk a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--muted)}
 .hdr-actions{margin-left:auto;display:flex;align-items:center;gap:14px;min-width:0}
 .phone,.hdr-status{color:var(--muted);text-decoration:none;font-variant-numeric:tabular-nums;white-space:nowrap}
 .bag-btn,.menu-btn,.btn{
   display:inline-flex;align-items:center;justify-content:center;gap:6px;
-  min-height:40px;padding:0 12px;border-radius:6px;
+  min-height:44px;padding:0 12px;border-radius:6px;
   border:1px solid var(--line);background:transparent;color:var(--ink);
   text-decoration:none;font-weight:700;font-size:14px
 }
@@ -122,10 +129,10 @@ h3{margin:0;font-size:14px;font-weight:700;letter-spacing:-0.01em;line-height:1.
   border-bottom:1px solid var(--line);
   padding:8px 0 16px
 }
-#menu a{display:block;padding:10px 0;text-decoration:none}
+#menu a{display:flex;align-items:center;min-height:44px;padding:10px 0;text-decoration:none}
 .num{font-variant-numeric:tabular-nums}
 
-.hero{min-height:calc(100svh - 56px);height:calc(100svh - 56px);overflow:hidden;display:flex;flex-direction:column}
+.hero{min-height:calc(100svh - 56px - env(safe-area-inset-top));height:calc(100svh - 56px - env(safe-area-inset-top));overflow:hidden;display:flex;flex-direction:column}
 .hero-grid{
   flex:1;
   display:grid;
@@ -174,7 +181,7 @@ h3{margin:0;font-size:14px;font-weight:700;letter-spacing:-0.01em;line-height:1.
 .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .games,.pills,.view{display:flex;flex-wrap:wrap;gap:4px}
 .games button,.pill,.view button{
-  min-height:36px;padding:0 10px;border-radius:999px;
+  min-height:44px;padding:0 10px;border-radius:999px;
   border:1px solid var(--line);background:transparent;color:var(--ink);font-size:14px;font-weight:700
 }
 .games button[aria-checked="true"],.pill[aria-pressed="true"],.view button[aria-pressed="true"]{
@@ -182,7 +189,7 @@ h3{margin:0;font-size:14px;font-weight:700;letter-spacing:-0.01em;line-height:1.
 }
 .count{font-weight:400;font-variant-numeric:tabular-nums;margin-left:4px}
 .sort{
-  margin-left:auto;height:36px;padding:0 10px;
+  margin-left:auto;height:44px;padding:0 10px;
   background:var(--bg);border:1px solid var(--line);border-radius:8px;font-size:16px
 }
 .tally{margin:12px 0;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -207,7 +214,7 @@ h3{margin:0;font-size:14px;font-weight:700;letter-spacing:-0.01em;line-height:1.
 .price{margin:0;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-0.02em}
 .pair{display:flex;gap:6px}
 .pair button{
-  flex:1;min-height:40px;padding:0 8px;border-radius:6px;
+  flex:1;min-height:44px;padding:0 8px;border-radius:6px;
   border:1px solid #3A4150;background:transparent;color:var(--ink);
   font-weight:700;font-size:13px
 }
@@ -224,6 +231,8 @@ h3{margin:0;font-size:14px;font-weight:700;letter-spacing:-0.01em;line-height:1.
 .board[data-view="list"] .act{margin-top:0;padding:0;flex-direction:row;align-items:center;gap:10px}
 .board[data-view="list"] .pair{flex:none}
 .board[data-view="list"] .pair button{flex:none;min-width:72px}
+.pair--solo button{flex:1;width:100%}
+.board[data-view="list"] .pair--solo button{flex:1;min-width:0}
 .empty{margin:8px 0 0;color:var(--muted)}
 
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
@@ -251,7 +260,7 @@ h3{margin:0;font-size:14px;font-weight:700;letter-spacing:-0.01em;line-height:1.
 
 footer{
   border-top:1px solid var(--line);
-  padding:28px 0 40px;
+  padding:28px 0 max(40px, env(safe-area-inset-bottom));
   color:var(--muted)
 }
 footer p{margin:0 0 6px}
@@ -263,8 +272,8 @@ dialog{
   color:var(--ink);
   padding:0;
   margin:auto;
-  max-width:calc(100% - 32px);
-  max-height:calc(100% - 32px)
+  max-width:calc(100% - 32px - env(safe-area-inset-left) - env(safe-area-inset-right));
+  max-height:calc(100% - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom))
 }
 dialog::backdrop{background:oklch(0.12 0.01 260 / 0.72)}
 #inspect{width:min(760px,calc(100% - 32px));border-radius:12px}
@@ -280,7 +289,10 @@ dialog::backdrop{background:oklch(0.12 0.01 260 / 0.72)}
   height:100%;
   max-height:100%;
   margin:0 0 0 auto;
-  border-radius:0
+  border-radius:0;
+  padding-top:env(safe-area-inset-top);
+  padding-right:env(safe-area-inset-right);
+  padding-bottom:env(safe-area-inset-bottom)
 }
 #bag[open]{animation:drawer 280ms cubic-bezier(0.32,0.72,0,1)}
 @keyframes drawer{from{transform:translateX(100%)}to{transform:none}}
@@ -293,7 +305,7 @@ dialog::backdrop{background:oklch(0.12 0.01 260 / 0.72)}
 .bag-row img{width:40px;height:56px;object-fit:cover;border-radius:2px}
 .bag-row p{margin:0}
 .x{
-  min-height:36px;padding:0 8px;border:0;background:transparent;color:var(--muted);font-weight:700
+  min-height:44px;padding:0 8px;border:0;background:transparent;color:var(--muted);font-weight:700
 }
 #copyNote{margin:0;color:var(--muted);font-size:14px}
 #copyNote textarea{width:100%;min-height:120px;margin-top:8px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px;font:inherit}
@@ -311,7 +323,7 @@ dialog::backdrop{background:oklch(0.12 0.01 260 / 0.72)}
 @media (max-width:860px){
   .desk,.phone,.hdr-status{display:none}
   .menu-btn{display:inline-flex}
-  .hero{min-height:calc(100svh - 56px);height:auto;overflow:visible}
+  .hero{min-height:calc(100svh - 56px - env(safe-area-inset-top));height:auto;overflow:visible}
   .hero-grid{grid-template-columns:1fr;grid-template-rows:auto;gap:20px;padding:28px 0 36px}
   .hero-stage{height:240px}
   .hero-cards img{width:64px}
@@ -323,7 +335,10 @@ dialog::backdrop{background:oklch(0.12 0.01 260 / 0.72)}
 @media (max-width:640px){
   .board[data-view="list"] .item{grid-template-columns:1fr}
   .board[data-view="list"] .act{padding-left:64px}
-  .wrap{width:min(1120px,calc(100% - 32px))}
+  .wrap{
+    padding-left:max(16px, env(safe-area-inset-left));
+    padding-right:max(16px, env(safe-area-inset-right))
+  }
 }
 @media (prefers-reduced-motion:reduce){
   .btn:active,.bag-btn:active,.pair button:active{transform:none}
@@ -343,7 +358,6 @@ dialog::backdrop{background:oklch(0.12 0.01 260 / 0.72)}
       <a href="#singles">Singles</a>
       <a href="#trade">Trade-in</a>
       <a href="#visit">Hours</a>
-      <a href="#login">Log in</a>
     </nav>
     <div class="hdr-actions">
       <p class="hdr-status" data-status>Hours loading</p>
@@ -356,7 +370,6 @@ dialog::backdrop{background:oklch(0.12 0.01 260 / 0.72)}
     <a href="#singles">Singles</a>
     <a href="#trade">Trade-in</a>
     <a href="#visit">Hours</a>
-    <a href="#login">Log in</a>
     <a href="tel:+15107478696">Call 510-747-8696</a>
     <a href="https://maps.google.com/?q=988+El+Camino+Real+Suite+1+South+San+Francisco+CA+94080">Directions</a>
   </div>
@@ -389,7 +402,7 @@ dialog::backdrop{background:oklch(0.12 0.01 260 / 0.72)}
   <section class="block" id="singles">
     <div class="wrap">
       <h2>Singles</h2>
-      <p class="note">In the case at 988 El Camino Real. Call the shop if you want one held. Asks on this page are examples, not Red Heart prices, and nothing here checks out. One Piece pictures are Bandai’s public card-list files, which include the SAMPLE stamp.</p>
+      <p class="note">In the case at 988 El Camino Real. Call the shop if you want one held. Offers are for cards over $100. Asks on this page are examples, not Red Heart prices, and nothing here checks out. One Piece pictures are Bandai’s public card-list files, which include the SAMPLE stamp.</p>
       <div class="command">
         <div class="search-wrap">
           <label class="vh" for="q">Search singles</label>
@@ -641,8 +654,12 @@ function hitQuery(c,q){
   const n = norm(q);
   return [c.name,c.set,c.code,c.num,c.finish,c.aka,c.gameLabel,c.cond].some(v => norm(v).includes(n));
 }
+function canOffer(c){ return !!(c && c.price > 100); }
 function hitPills(c){
-  for (const p of state.pills) if (!c.tags.includes(p)) return false;
+  for (const p of state.pills) {
+    if (p === "offer") { if (!canOffer(c)) return false; }
+    else if (!c.tags.includes(p)) return false;
+  }
   return true;
 }
 function matched(c){ return hitQuery(c, state.q.trim()) && hitPills(c); }
@@ -667,6 +684,7 @@ function shown(){
 function modeOf(id){ const row = bag.find(x => x.id === id); return row ? row.mode : ""; }
 function saveBag(){ sessionStorage.setItem("rh-bag", JSON.stringify(bag)); renderBag(); paint(); }
 function setMode(id, mode){
+  if (mode === "offer" && !canOffer(card(id))) return;
   bag = bag.filter(x => x.id !== id);
   if (mode) bag.push({id, mode});
   saveBag();
@@ -725,6 +743,11 @@ function paintGames(){
     gamesEl.append(b);
   });
 }
+function fillActions(parent, c){
+  parent.replaceChildren(actionButton(c.id, "hold", "+ Hold"));
+  if (canOffer(c)) parent.append(actionButton(c.id, "offer", "Offer"));
+  parent.classList.toggle("pair--solo", !canOffer(c));
+}
 function actionButton(id, mode, label){
   const b = document.createElement("button");
   b.type = "button";
@@ -774,8 +797,7 @@ function paint(){
     price.textContent = money.format(c.price);
     const pair = document.createElement("div");
     pair.className = "pair";
-    pair.append(actionButton(c.id, "hold", "+ Hold"));
-    if (c.tags.includes("offer")) pair.append(actionButton(c.id, "offer", "Offer"));
+    fillActions(pair, c);
     act.append(price, pair);
     item.append(hit, act);
     board.append(item);
@@ -805,9 +827,7 @@ function fillInspect(c){
   document.getElementById("inspectPrice").textContent = money.format(c.price);
   const note = document.getElementById("inspectNote");
   note.textContent = c.note || "Demo ask. Call the shop to confirm the copy in the case.";
-  const acts = document.getElementById("inspectActs");
-  acts.replaceChildren(actionButton(c.id, "hold", "+ Hold"));
-  if (c.tags.includes("offer")) acts.append(actionButton(c.id, "offer", "Offer"));
+  fillActions(document.getElementById("inspectActs"), c);
 }
 function openCard(id, opener){
   const c = card(id); if (!c) return;
@@ -984,7 +1004,12 @@ document.querySelectorAll("[data-login-note]").forEach((link) => {
     if (loginNote) loginNote.textContent = link.getAttribute("data-login-note") || "";
   });
 });
-bag = bag.filter(x => x && (x.mode === "hold" || x.mode === "offer") && CARDS.some(c => c.id === x.id));
+bag = bag.filter(x => {
+  const c = x && card(x.id);
+  if (!c) return false;
+  if (x.mode === "hold") return true;
+  return x.mode === "offer" && canOffer(c);
+});
 applyHours();
 renderBag();
 paint();
