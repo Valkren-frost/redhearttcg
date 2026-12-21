@@ -431,7 +431,7 @@ body.menu-open .drawer{visibility:visible}
     <div class="pagehead">
       <h1>Singles</h1>
       <p class="lede">Hold a card for pickup at 988 El Camino Real, or leave an offer for the counter.</p>
-      <p class="notice">Demo showcase inventory — ready to sync with store POS / TCGplayer.</p>
+      <p class="notice">In the case at 988 El Camino Real. Call the shop if you want one held.</p>
     </div>
 
     <div class="command">
@@ -937,7 +937,7 @@ function pickupText(){
   }
   const sub = holds.reduce((s, x) => s + (card(x.id) ? card(x.id).price : 0), 0);
   lines.push("", "Hold subtotal " + money.format(sub));
-  lines.push("Demo showcase list. Not a purchase. Confirm at the counter.");
+  lines.push("Not a purchase. Confirm the cards at the counter.");
   return lines.join("\n");
 }
 
