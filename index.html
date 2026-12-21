@@ -322,6 +322,9 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 10px)}
 }
 .sec-head p{margin-top:18px;color:var(--bone-2);max-width:56ch;font-size:clamp(14.5px,1.5vw,17px)}
 .sec-head .acts{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:380px){
+  #calendar .sec-head > .btn{white-space:normal;text-align:center;max-width:100%}
+}
 .note{
   display:inline-flex;align-items:center;gap:8px;margin-top:16px;
   font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--red-hot);
@@ -440,30 +443,52 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 10px)}
 }
 
 /* ============================================================
-   MEMBERSHIP
+   LOGIN  (static preview — nothing is submitted)
    ============================================================ */
-.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.tier{
-  background:var(--ink-2);border:1px solid var(--line-2);border-radius:var(--r);
-  padding:clamp(24px,3vw,34px);display:flex;flex-direction:column;position:relative;
-  transition:border-color .3s,transform .3s,background .3s;
+.login{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,420px);
+  gap:clamp(32px,5vw,88px);align-items:center;
 }
-.tier:hover{border-color:var(--line);transform:translateY(-4px)}
-.tier.feat{background:linear-gradient(170deg,rgba(196,16,42,.16),var(--ink-2) 58%);border-color:rgba(196,16,42,.4)}
-.tier .flag{
-  position:absolute;top:-1px;right:20px;background:var(--red);color:#fff;
-  font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;
-  padding:6px 12px;border-radius:0 0 8px 8px;
+.login-copy p{margin-top:18px;color:var(--bone-2);max-width:38ch;font-size:clamp(14.5px,1.5vw,17px)}
+.login-card{
+  background:var(--ink);border:1px solid var(--line);border-radius:var(--r);
+  padding:clamp(22px,3vw,32px);min-width:0;
 }
-.tier h3{font-family:var(--display);text-transform:uppercase;font-size:clamp(28px,3.4vw,40px)}
-.tier .price{display:flex;align-items:baseline;gap:7px;margin-top:16px;padding-bottom:22px;border-bottom:1px solid var(--line-2)}
-.tier .price b{font-family:var(--display);font-size:clamp(34px,4.4vw,52px);line-height:1}
-.tier .price span{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--bone-3)}
-.tier ul{list-style:none;margin:22px 0 28px;padding:0;display:grid;gap:13px;flex:1}
-.tier li{display:flex;gap:11px;font-size:14px;color:var(--bone-2);line-height:1.45}
-.tier li svg{width:15px;height:15px;flex:none;margin-top:4px;color:var(--red-hot)}
-.tier .btn{width:100%}
-@media(max-width:900px){.tiers{grid-template-columns:1fr}}
+.login-fields{display:grid;gap:16px}
+.login-card label{
+  display:grid;gap:8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  font-weight:600;color:var(--bone-3);
+}
+.login-card input{
+  width:100%;height:48px;border-radius:10px;border:1px solid var(--line);
+  background:var(--ink-3);color:var(--bone);padding:0 14px;
+  font-family:var(--sans);font-size:16px;font-weight:500;letter-spacing:0;text-transform:none;
+}
+.login-card input::placeholder{color:var(--bone-3);font-weight:400}
+.login-card input:focus{border-color:rgba(239,231,218,.4)}
+.login-card input:-webkit-autofill{
+  -webkit-text-fill-color:var(--bone);
+  box-shadow:0 0 0 1000px var(--ink-3) inset;
+  caret-color:var(--bone);
+}
+.login-card .btn{width:100%;margin-top:22px}
+.login-links{
+  display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:6px;
+}
+.login-links a{
+  color:var(--bone-3);font-size:13px;font-weight:500;letter-spacing:0;text-transform:none;
+  text-decoration:underline;text-underline-offset:3px;min-height:44px;
+  display:inline-flex;align-items:center;
+}
+.login-links a:hover{color:var(--bone)}
+.login-note{min-height:1.35em;margin:12px 0 0;font-size:13px;color:var(--bone-2)}
+.login-note:empty{display:none}
+@media(max-width:800px){
+  .login{grid-template-columns:1fr;gap:28px}
+  .login-links{flex-direction:column;align-items:flex-start;gap:0;margin-top:4px}
+  .login-links a{min-height:40px}
+  .login-note{padding-right:56px}
+}
 
 /* ============================================================
    INSTAGRAM
@@ -565,7 +590,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 10px)}
     </a>
 
     <nav class="nav" aria-label="Primary">
-      <a href="#membership">Membership</a>
+      <a href="#login">Log In</a>
       <a href="#calendar">Calendar</a>
       <div class="drop" id="drop">
         <button type="button" aria-expanded="false" aria-controls="mega" id="dropBtn">
@@ -597,7 +622,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 10px)}
 <div class="drawer" id="drawer" aria-hidden="true">
   <nav aria-label="Mobile">
     <a href="singles.html" data-close>Singles <small>↗</small></a>
-    <a href="#membership" data-close>Membership <small>01</small></a>
+    <a href="#login" data-close>Log In <small>01</small></a>
     <a href="#calendar" data-close>Calendar <small>02</small></a>
     <a href="#selection" data-close>Selection <small>03</small></a>
     <a href="#wall" data-close>The Wall <small>04</small></a>
@@ -823,55 +848,32 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 10px)}
   </div>
 </section>
 
-<!-- ============ MEMBERSHIP ============ -->
-<section class="sec wall" id="membership">
+<!-- ============ LOGIN (static preview) ============ -->
+<section class="sec wall" id="login">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="t">
-        <p class="eyebrow"><span class="num">04</span> Membership</p>
-        <h2>Regulars get<br>looked after.</h2>
-        <p>If Red Heart is your shop, membership pays for itself in singles discounts and event entries before the month is out.</p>
-        <span class="note" id="memNote">Draft tiers — pricing and perks to be confirmed</span>
-      </div>
-    </div>
-
-    <div class="tiers">
-      <div class="tier reveal">
-        <h3>Locals</h3>
-        <div class="price"><b>$10</b><span>/ month</span></div>
-        <ul>
-          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>5% off singles and supplies</li>
-          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Free open play, any day we're open</li>
-          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Member Discord for restocks and drops</li>
-          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Early signup on weekly events</li>
-        </ul>
-        <a class="btn btn--ghost" href="#visit">Sign up in store</a>
+    <div class="login">
+      <div class="login-copy reveal">
+        <p class="eyebrow"><span class="num">04</span> Account</p>
+        <h2 class="display" style="font-size:clamp(38px,6.2vw,76px);line-height:.9;margin-top:20px">Log in.</h2>
+        <p>Hold a card, check an offer, or pick up at the counter. This form is a preview — nothing is sent.</p>
       </div>
 
-      <div class="tier feat reveal">
-        <span class="flag">Most popular</span>
-        <h3>Contender</h3>
-        <div class="price"><b>$25</b><span>/ month</span></div>
-        <ul>
-          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>10% off singles and supplies</li>
-          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>One free weekly event entry</li>
-          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Priority allocation on preorders</li>
-          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Everything in Locals</li>
-        </ul>
-        <a class="btn btn--red" href="#visit">Sign up in store <span class="arw">→</span></a>
-      </div>
-
-      <div class="tier reveal">
-        <h3>Champion</h3>
-        <div class="price"><b>$60</b><span>/ month</span></div>
-        <ul>
-          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>15% off singles and supplies</li>
-          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Free entry to every weekly event</li>
-          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>First look at new slabs before they hit the wall</li>
-          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Everything in Contender</li>
-        </ul>
-        <a class="btn btn--ghost" href="#visit">Sign up in store</a>
-      </div>
+      <form class="login-card reveal" id="loginForm" action="#login" method="post" novalidate>
+        <div class="login-fields">
+          <label for="loginEmail">Email
+            <input id="loginEmail" name="email" type="email" autocomplete="username" inputmode="email" spellcheck="false" placeholder="you@email.com">
+          </label>
+          <label for="loginPassword">Password
+            <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Password">
+          </label>
+        </div>
+        <button class="btn btn--red" type="submit">Sign in</button>
+        <div class="login-links">
+          <a href="#login" data-login-note="Password reset isn’t online yet. Email redhearttcg@outlook.com.">Forgot password</a>
+          <a href="#login" data-login-note="New accounts open in the shop. Ask at the counter.">Create account</a>
+        </div>
+        <p class="login-note" id="loginNote" role="status"></p>
+      </form>
     </div>
   </div>
 </section>
@@ -988,7 +990,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 10px)}
       <div>
         <h4>The Shop</h4>
         <ul>
-          <li><a href="#membership">Membership</a></li>
+          <li><a href="#login">Log In</a></li>
           <li><a href="#calendar">Calendar</a></li>
           <li><a href="#wall">The Wall</a></li>
           <li><a href="#visit">Visit &amp; hours</a></li>
@@ -1167,6 +1169,25 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 10px)}
     var y = t.getBoundingClientRect().top + (window.pageYOffset || 0) - (id === "#top" ? 9999 : off);
     window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
   });
+
+  /* ---------- login preview (no request is sent) ---------- */
+  var loginForm = document.getElementById("loginForm");
+  var loginNote = document.getElementById("loginNote");
+  function setLoginNote(msg){
+    if(loginNote) loginNote.textContent = msg;
+  }
+  if(loginForm){
+    loginForm.addEventListener("submit", function(e){
+      e.preventDefault();
+      setLoginNote("Preview only. Nothing was sent.");
+    });
+  }
+  var loginNotes = document.querySelectorAll("[data-login-note]");
+  for(var n=0; n<loginNotes.length; n++){
+    loginNotes[n].addEventListener("click", function(){
+      setLoginNote(this.getAttribute("data-login-note") || "");
+    });
+  }
 
   /* ---------- selection filters ---------- */
   var fBtns = document.querySelectorAll(".filters button");
