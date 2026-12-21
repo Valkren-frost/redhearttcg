@@ -149,6 +149,31 @@ main{padding:18px 0 48px}
 .facts a{font-weight:700}
 .links{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:16px}
 .links a{font-weight:700;text-decoration:none}
+.login{padding:8px 0 56px}
+.login-grid{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,380px);
+  gap:28px;align-items:start;
+}
+.login h2{font-size:32px;margin-bottom:12px}
+.login-copy p{color:var(--muted);margin-top:10px;max-width:42ch}
+.login-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:10px;
+  padding:18px;min-width:0;
+}
+.login-card label{display:grid;gap:6px;font-size:14px;font-weight:700;margin-top:12px}
+.login-card label:first-child{margin-top:0}
+.login-card input{
+  height:44px;border-radius:8px;border:1px solid var(--line);
+  background:var(--canvas);padding:0 12px;font-size:16px;font-weight:400;
+}
+.login-card .add{margin-top:16px}
+.login-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px}
+.login-links button{
+  color:var(--muted);font-size:14px;font-weight:700;
+  text-decoration:underline;text-underline-offset:3px;min-height:40px;
+}
+.login-note{min-height:1.4em;margin-top:8px;color:var(--muted);font-size:14px}
+@media(max-width:800px){.login-grid{grid-template-columns:1fr}.login h2{font-size:26px}}
 .ftr{
   border-top:1px solid var(--line);
   padding:16px 0 max(28px, env(safe-area-inset-bottom));color:var(--muted);font-size:13px;
@@ -299,6 +324,8 @@ main{padding:18px 0 48px}
       <a href="https://maps.google.com/?q=988+El+Camino+Real+Suite+1+South+San+Francisco+CA+94080">Directions</a>
       <span class="sep" aria-hidden="true">·</span>
       <a href="tel:+15107478696">Call</a>
+      <span class="sep" aria-hidden="true">·</span>
+      <a href="#login">Log in</a>
     </p>
   </div>
 </header>
@@ -349,7 +376,6 @@ main{padding:18px 0 48px}
       <p>Monday to Thursday, 12pm to 10pm. Friday to Sunday, 10am to 10pm.</p>
       <p>Trade-in is a same-day quote at the counter, cash or store credit. Call 510-747-8696 before a large collection. There is no posted buy percentage.</p>
       <p>Play! Pokémon League is Wednesday, 5:00 to 8:00pm. Other days are open play until a schedule is confirmed. Check Instagram before you drive.</p>
-      <p>Membership is a draft, not a charge from this page. Locals $10, Contender $25 (most popular), Champion $60. Perks get confirmed in the shop.</p>
       <p>Yu-Gi-Oh! and Magic singles, sealed product, slabs, and supplies are in the case. Call and we will pull one before you drive.</p>
       <div class="links">
         <a href="tel:+15107478696">510-747-8696</a>
@@ -357,8 +383,31 @@ main{padding:18px 0 48px}
         <a href="https://instagram.com/redhearttcg">Instagram</a>
         <a href="https://www.redhearttcg.com/">Shop online</a>
         <a href="https://maps.google.com/?q=988+El+Camino+Real+Suite+1+South+San+Francisco+CA+94080">Directions</a>
+        <a href="#login">Log in</a>
       </div>
     </div>
+  </div>
+</section>
+<section class="login" id="login">
+  <div class="wrap login-grid">
+    <div class="login-copy">
+      <h2>Log in</h2>
+      <p>Hold a card, check an offer, or pick up at the counter. This form is a preview. Nothing is sent.</p>
+    </div>
+    <form class="login-card" id="loginForm" action="#login" method="post" novalidate>
+      <label for="loginEmail">Email
+        <input id="loginEmail" name="email" type="email" autocomplete="username" inputmode="email" spellcheck="false" placeholder="you@email.com">
+      </label>
+      <label for="loginPassword">Password
+        <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Password">
+      </label>
+      <button class="add" type="submit">Sign in</button>
+      <div class="login-links">
+        <button type="button" data-login-note="Password reset isn’t online yet. Email redhearttcg@outlook.com.">Forgot password</button>
+        <button type="button" data-login-note="New accounts open in the shop. Ask at the counter.">Create account</button>
+      </div>
+      <p class="login-note" id="loginNote" role="status"></p>
+    </form>
   </div>
 </section>
 <footer class="ftr"><div class="wrap">© Red Heart TCG LLC, South San Francisco</div></footer>
@@ -376,6 +425,7 @@ main{padding:18px 0 48px}
       <label class="offerbox" id="offerBox" hidden>Your offer
         <input id="offerInput" inputmode="decimal" autocomplete="off" placeholder="Dollar amount">
       </label>
+      <p class="fine" id="offerNote" hidden>The team will review your offer and reach out.</p>
       <p class="fine">Pickup today at 988 El Camino Real, Suite 1, South San Francisco.</p>
       <button class="add" id="modalAdd" type="button">Add to bag</button>
     </div>
@@ -557,7 +607,7 @@ function renderBag(){
   });
   document.getElementById("subtotal").textContent = money(sum);
   document.getElementById("bagFine").textContent = open
-    ? "A line without a price is an offer. Confirm it at the counter."
+    ? "A line without a price is an offer. The team will review it and reach out."
     : "Demo showcase inventory. Confirm the card is still in the case.";
 }
 function addCard(id, offerAmount){
@@ -604,6 +654,7 @@ function openModal(id){
   document.getElementById("modalPrice").textContent = priceLabel(c);
   const box = document.getElementById("offerBox");
   box.hidden = !c.offer;
+  document.getElementById("offerNote").hidden = !c.offer;
   document.getElementById("offerInput").value = bag[id] && bag[id].offer ? String(bag[id].offer) : "";
   document.getElementById("modalAdd").setAttribute("data-add", id);
   const modal = document.getElementById("modal");
@@ -699,6 +750,17 @@ document.addEventListener("keydown", e => {
   if (e.key === "Escape"){ closeModal(); closeBag(); }
 });
 document.querySelector(".find").addEventListener("submit", e => e.preventDefault());
+const loginForm = document.getElementById("loginForm");
+const loginNote = document.getElementById("loginNote");
+if (loginForm){
+  loginForm.addEventListener("submit", e => {
+    e.preventDefault();
+    loginNote.textContent = "Preview only. Nothing was sent.";
+  });
+}
+document.querySelectorAll("[data-login-note]").forEach(btn => {
+  btn.addEventListener("click", () => { loginNote.textContent = btn.getAttribute("data-login-note") || ""; });
+});
 document.getElementById("copyBtn").addEventListener("click", async () => {
   const lines = ["Red Heart TCG pickup", "988 El Camino Real, Suite 1, South San Francisco", ""];
   Object.keys(bag).forEach(id => {
