@@ -896,7 +896,7 @@ function openOffer(id, opener){
   bagReturn = opener || null;
   const row = bag.find(x => x.id === id && x.mode === "offer");
   document.getElementById("offerCard").textContent = c.name + " · " + c.num;
-  document.getElementById("offerAsk").textContent = "Asking " + money.format(c.price) + ". The counter confirms it.";
+  document.getElementById("offerAsk").textContent = "Asking " + money.format(c.price) + ". The team will review your offer and reach out.";
   const input = document.getElementById("offerInput");
   input.value = row && row.amount ? String(row.amount) : "";
   input.removeAttribute("aria-invalid");
