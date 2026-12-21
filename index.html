@@ -232,6 +232,16 @@ h3{margin:0;font-size:14px;font-weight:700;letter-spacing:-0.01em;line-height:1.
 .plain{margin:12px 0 0;padding:0;list-style:disc;padding-left:1.15em}
 .plain li{margin:4px 0}
 .wed{color:var(--muted)}
+.login-form{display:grid;gap:12px;min-width:0}
+.login-form label{display:grid;gap:6px;font-size:14px;font-weight:700}
+.login-form input{
+  width:100%;height:44px;padding:0 12px;font-size:16px;
+  background:var(--bg);border:1px solid var(--line);border-radius:8px
+}
+.login-form input::placeholder{color:var(--muted)}
+.login-links{display:flex;flex-wrap:wrap;gap:8px 16px}
+.login-links a{font-size:14px;text-underline-offset:3px}
+.login-note{margin:0;min-height:1.4em;color:var(--muted);font-size:14px}
 
 footer{
   border-top:1px solid var(--line);
@@ -326,6 +336,7 @@ dialog::backdrop{background:oklch(0.12 0.01 260 / 0.72)}
       <a href="#singles">Singles</a>
       <a href="#trade">Trade-in</a>
       <a href="#visit">Hours</a>
+      <a href="#login">Log in</a>
     </nav>
     <div class="hdr-actions">
       <p class="hdr-status" data-status>Hours loading</p>
@@ -338,6 +349,7 @@ dialog::backdrop{background:oklch(0.12 0.01 260 / 0.72)}
     <a href="#singles">Singles</a>
     <a href="#trade">Trade-in</a>
     <a href="#visit">Hours</a>
+    <a href="#login">Log in</a>
     <a href="tel:+15107478696">Call 510-747-8696</a>
     <a href="https://maps.google.com/?q=988+El+Camino+Real+Suite+1+South+San+Francisco+CA+94080">Directions</a>
   </div>
@@ -438,6 +450,29 @@ dialog::backdrop{background:oklch(0.12 0.01 260 / 0.72)}
       </div>
     </div>
   </section>
+
+  <section class="block" id="login">
+    <div class="wrap two">
+      <div>
+        <h2>Log in</h2>
+        <p class="note">Hold a card, check an offer, or pick up at the counter. This form is a preview. Nothing is sent.</p>
+      </div>
+      <form class="login-form" id="loginForm" action="#login" method="post" novalidate>
+        <label for="loginEmail">Email
+          <input id="loginEmail" name="email" type="email" autocomplete="username" inputmode="email" spellcheck="false" placeholder="you@email.com">
+        </label>
+        <label for="loginPassword">Password
+          <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Password">
+        </label>
+        <button class="btn btn-solid" type="submit">Sign in</button>
+        <div class="login-links">
+          <a href="#login" data-login-note="Password reset is not online yet. Email redhearttcg@outlook.com.">Forgot password</a>
+          <a href="#login" data-login-note="New accounts open in the shop. Ask at the counter.">Create account</a>
+        </div>
+        <p class="login-note" id="loginNote" role="status"></p>
+      </form>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -448,6 +483,7 @@ dialog::backdrop{background:oklch(0.12 0.01 260 / 0.72)}
       <a href="https://www.redhearttcg.com/">redhearttcg.com</a>
       · <a href="singles.html">Phone layout</a>
       · <a href="https://instagram.com/redhearttcg">Instagram</a>
+      · <a href="#login">Log in</a>
       · <a href="mailto:redhearttcg@outlook.com">Email</a>
     </p>
   </div>
@@ -748,8 +784,8 @@ function renderBag(){
   const offers = bag.filter(x => x.mode === "offer");
   const sub = holds.reduce((s,x) => s + (card(x.id)?.price || 0), 0);
   document.getElementById("subtotal").textContent = holds.length
-    ? "Holds " + money.format(sub) + ". Offers are separate."
-    : "No holds yet. Offers are listed apart from the hold total.";
+    ? "Holds " + money.format(sub) + ". The team will review offers and reach out."
+    : "No holds yet. The team will review offers and reach out.";
   if (!bag.length) {
     const p = document.createElement("p");
     p.className = "note";
@@ -884,6 +920,19 @@ document.addEventListener("keydown", e => {
   }
 });
 
+const loginForm = document.getElementById("loginForm");
+const loginNote = document.getElementById("loginNote");
+if (loginForm) {
+  loginForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (loginNote) loginNote.textContent = "Preview only. Nothing was sent.";
+  });
+}
+document.querySelectorAll("[data-login-note]").forEach((link) => {
+  link.addEventListener("click", () => {
+    if (loginNote) loginNote.textContent = link.getAttribute("data-login-note") || "";
+  });
+});
 bag = bag.filter(x => x && (x.mode === "hold" || x.mode === "offer") && CARDS.some(c => c.id === x.id));
 applyHours();
 renderBag();
