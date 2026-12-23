@@ -299,7 +299,9 @@ dialog::backdrop{background:oklch(0.12 0.01 260 / 0.72)}
 .bag-in{display:flex;flex-direction:column;height:100%}
 .bag-top,.bag-foot{padding:16px;border-bottom:1px solid var(--line)}
 .bag-foot{border-bottom:0;border-top:1px solid var(--line);display:grid;gap:8px}
-.bag-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.bag-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.bag-top h2{margin:0}
+.bag-top .sub{margin:4px 0 0}
 .bag-list{flex:1;overflow:auto;padding:8px 16px 16px}
 .bag-row{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
 .bag-row img{width:40px;height:56px;object-fit:cover;border-radius:2px}
@@ -438,12 +440,13 @@ dialog::backdrop{background:oklch(0.12 0.01 260 / 0.72)}
   <section class="block" id="trade">
     <div class="wrap">
       <h2>Trade-in</h2>
-      <p class="note">Most trade-ins are 80% in store credit. Bring the cards to the counter for the quote.</p>
+      <p class="note">Trade-ins priced at the counter. No published buylist.</p>
       <ul class="plain">
         <li>Raw singles, English and Japanese</li>
         <li>Sealed product</li>
         <li>Graded slabs</li>
       </ul>
+      <p class="note">Pokémon EN and JP, Yu-Gi-Oh! TCG and OCG, Magic: The Gathering, Riftbound, and One Piece. Sleeves, deck boxes, binders, playmats, toploaders, and cases.</p>
     </div>
   </section>
 
@@ -472,31 +475,8 @@ dialog::backdrop{background:oklch(0.12 0.01 260 / 0.72)}
         <p>Free parking out front. About five minutes off the 101.</p>
         <p><a href="https://maps.google.com/?q=988+El+Camino+Real+Suite+1+South+San+Francisco+CA+94080">Open in Google Maps</a></p>
         <p><a href="tel:+15107478696">510-747-8696</a><br><a href="mailto:redhearttcg@outlook.com">redhearttcg@outlook.com</a></p>
-        <p class="wed">Play! Pokémon is listed Wednesday, 5:00 to 8:00 PM. Other nights are not posted as a standing schedule.</p>
+        <p class="wed">Play! Pokémon League, Wednesday 5:00 to 8:00 PM. Other events are posted on Instagram.</p>
       </div>
-    </div>
-  </section>
-
-  <section class="block" id="login">
-    <div class="wrap two">
-      <div>
-        <h2>Log in</h2>
-        <p class="note">Sign in to hold a card or check an offer. Pickup is at the counter.</p>
-      </div>
-      <form class="login-form" id="loginForm" action="#login" method="post" novalidate>
-        <label for="loginEmail">Email
-          <input id="loginEmail" name="email" type="email" autocomplete="username" inputmode="email" spellcheck="false" placeholder="you@email.com">
-        </label>
-        <label for="loginPassword">Password
-          <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Password">
-        </label>
-        <button class="btn btn-solid" type="submit">Sign in</button>
-        <div class="login-links">
-          <a href="#login" data-login-note="Email redhearttcg@outlook.com and we'll reset your password.">Forgot password</a>
-          <a href="#login" data-login-note="New accounts open in the shop. Ask at the counter.">Create account</a>
-        </div>
-        <p class="login-note" id="loginNote" role="status"></p>
-      </form>
     </div>
   </section>
 </main>
@@ -509,7 +489,6 @@ dialog::backdrop{background:oklch(0.12 0.01 260 / 0.72)}
       <a href="https://www.redhearttcg.com/">redhearttcg.com</a>
       · <a href="singles.html">Phone layout</a>
       · <a href="https://instagram.com/redhearttcg">Instagram</a>
-      · <a href="#login">Log in</a>
       · <a href="mailto:redhearttcg@outlook.com">Email</a>
     </p>
   </div>
@@ -534,7 +513,10 @@ dialog::backdrop{background:oklch(0.12 0.01 260 / 0.72)}
 <dialog id="bag" aria-labelledby="bagTitle">
   <div class="bag-in">
     <div class="bag-top">
-      <h2 id="bagTitle">In-store pickup bag</h2>
+      <div>
+        <h2 id="bagTitle">In-store pickup bag</h2>
+        <p class="sub">Nothing is held until the shop says so.</p>
+      </div>
       <button type="button" class="btn" id="bagClose">Close</button>
     </div>
     <div class="bag-list" id="bagList"></div>
@@ -988,22 +970,6 @@ document.addEventListener("keydown", e => {
   }
 });
 
-const loginForm = document.getElementById("loginForm");
-const loginNote = document.getElementById("loginNote");
-if (loginForm) {
-  loginForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const email = document.getElementById("loginEmail");
-    const password = document.getElementById("loginPassword");
-    const missing = !email || !email.value.trim() || !password || !password.value;
-    if (loginNote) loginNote.textContent = missing ? "Enter your email and password." : "";
-  });
-}
-document.querySelectorAll("[data-login-note]").forEach((link) => {
-  link.addEventListener("click", () => {
-    if (loginNote) loginNote.textContent = link.getAttribute("data-login-note") || "";
-  });
-});
 bag = bag.filter(x => {
   const c = x && card(x.id);
   if (!c) return false;
